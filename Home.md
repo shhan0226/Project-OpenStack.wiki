@@ -8,6 +8,8 @@
 
 <br>
 
+# Table of Contents
+- [2020] Stein 버전 Manual 설치
 ## [2020] Stein 버전 Manual 설치
 
 ### 프로젝트 레퍼러스
