@@ -10,5 +10,3 @@
 
 # Table of Contents
 - [[2020] Stein 버전 Manual 설치](https://github.com/shhan0226/Project-OpenStack/wiki/%5B2020%5D-Stein-%EB%B2%84%EC%A0%84-Manual-%EC%84%A4%EC%B9%98)
-
-## [[2020] Stein 버전 Manual 설치]https://github.com/shhan0226/Project-OpenStack/wiki/%5B2020%5D-Stein-%EB%B2%84%EC%A0%84-Manual-%EC%84%A4%EC%B9%98
