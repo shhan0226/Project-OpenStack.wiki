@@ -1,12 +1,16 @@
-## 프로젝트 레퍼러스
-- [OpenStack Installation Guide](https://docs.openstack.org/install-guide/index.html)
-- [Identity service – keystone installation for Stein](https://docs.openstack.org/keystone/stein/install/)
-- [Image service – glance installation for Stein](https://docs.openstack.org/glance/stein/install/)
-- [Placement service – placement installation for Stein](https://docs.openstack.org/placement/stein/install/)
-- [Compute service – nova installation for Stein](https://docs.openstack.org/nova/stein/install/)
-- [Networking service – neutron installation for Stein](https://docs.openstack.org/neutron/stein/install/)
-- [Dashboard – horizon installation for Stein](https://docs.openstack.org/horizon/stein/install/)
-- [Block Storage service – cinder installation for Stein](https://docs.openstack.org/cinder/stein/install/)
+## 개요
+- 프로젝트 구성도는 다음과 같다.
+
+## References
+- Manual 설치 참고자료 다음과 같다.
+  - [OpenStack Installation Guide](https://docs.openstack.org/install-guide/index.html)
+  - [Identity service – keystone installation for Stein](https://docs.openstack.org/keystone/stein/install/)
+  - [Image service – glance installation for Stein](https://docs.openstack.org/glance/stein/install/)
+  - [Placement service – placement installation for Stein](https://docs.openstack.org/placement/stein/install/)
+  - [Compute service – nova installation for Stein](https://docs.openstack.org/nova/stein/install/)
+  - [Networking service – neutron installation for Stein](https://docs.openstack.org/neutron/stein/install/)
+  - [Dashboard – horizon installation for Stein](https://docs.openstack.org/horizon/stein/install/)
+  - [Block Storage service – cinder installation for Stein](https://docs.openstack.org/cinder/stein/install/)
 
 <br>
 
