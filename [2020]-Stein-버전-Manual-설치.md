@@ -22,21 +22,21 @@ Manual 설치 참고자료 다음과 같다.
 
 - 프로젝트의 python 버전은 3.6.9이다.
   - [`Glance is tested with unit and functional tests running Python 3.5.`](https://docs.openstack.org/glance/stein/install/get-started.html)
-  - python3을 이용하여 pip3를 설치, python3과 pip3을 python과 pip로 설정
+  - python3을 이용하여 pip3를 설치하고, python3과 pip3을 python과 pip로 설정한다.
    ```bash
    apt install python3-pip -y
    update-alternatives --install /usr/bin/python python /usr/bin/python3.6 1
    update-alternatives --config python
    sudo -H pip3 install --upgrade pip
    ```
-  - 설치 도중 simplejson 오류가 발생함, 사전에 simplejson 설치함
+  - 설치 도중 simplejson 오류가 발생하므로, 사전에 simplejson 설치한다.
    ```bash
    sudo pip install simplejson 
    sudo pip install --ignore-installed simplejson
    ```
 
 - 프로젝트의 MariaDB 10.5이다.
-  - 10.1과 10.3 버전에서 오류가 발생하였음.
+  - 10.1과 10.3 버전에서 오류가 발생했다.
   - [MariaDB 10.5 설치 가이드](https://downloads.mariadb.org/mariadb/repositories/#mirror=yongbok)
    ```bash
    sudo apt-key adv --fetch-keys 'https://mariadb.org/mariadb_release_signing_key.asc'
