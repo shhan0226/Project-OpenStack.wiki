@@ -1,5 +1,3 @@
-# [2020] Stein 버전 Manual 설치
-
 ## 프로젝트 레퍼러스
 - [OpenStack Installation Guide](https://docs.openstack.org/install-guide/index.html)
 - [Identity service – keystone installation for Stein](https://docs.openstack.org/keystone/stein/install/)
@@ -12,7 +10,7 @@
 
 <br>
 
-### 설치 전 참고 사항
+## 설치 전 참고 사항
 - 프로젝트의 OpenStack 설치 환경은 ubuntu 18.04이다.
   - [`OpenStack Queens is installable direct using Ubuntu 18.04 LTS.`](https://docs.openstack.org/install-guide/preface.html)
 
