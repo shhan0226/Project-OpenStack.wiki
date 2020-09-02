@@ -977,12 +977,10 @@ su -s /bin/sh -c "neutron-db-manage --config-file /etc/neutron/neutron.conf \
 
 # 서비스 재설정
 service nova-api restart
-
 service neutron-server restart
 service neutron-linuxbridge-agent restart
 service neutron-dhcp-agent restart
 service neutron-metadata-agent restart
-
 service neutron-l3-agent restart
 ```
 
@@ -1066,7 +1064,6 @@ vi /etc/openstack-dashboard/local_settings.py
 >
 OPENSTACK_HOST = "192.168.10.11"
 ALLOWED_HOSTS = '*'
-
 OPENSTACK_KEYSTONE_URL = "http://%s:5000/v3" % OPENSTACK_HOST
 OPENSTACK_KEYSTONE_MULTIDOMAIN_SUPPORT = True
 OPENSTACK_KEYSTONE_DEFAULT_DOMAIN = 'default'
@@ -1084,7 +1081,6 @@ OPENSTACK_API_VERSIONS = {
          'LOCATION': '192.168.10.11:11211',
 #    }
 #}
-
 #OPENSTACK_NEUTRON_NETWORK = {
 #    ...
 #    'enable_router': False,
