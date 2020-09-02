@@ -1,6 +1,8 @@
 ## 개요
 프로젝트 구성도는 그림과 같다.
 
+![pig1](./[2020]_Stein_버전_Manual_설치/pig.gif)
+
 <br>
 
 ## References
