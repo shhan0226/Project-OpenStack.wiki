@@ -696,13 +696,10 @@ auth_url = http://controller:5000/v3
 username = placement
 password = stack
 
-#
+# 데이터베이스 등록
 su -s /bin/sh -c "nova-manage api_db sync" nova
-
 su -s /bin/sh -c "nova-manage cell_v2 map_cell0" nova
-
 su -s /bin/sh -c "nova-manage cell_v2 create_cell --name=cell1 --verbose" nova
-
 su -s /bin/sh -c "nova-manage db sync" nova
 
 # 무시) /usr/lib/python3/dist-packages/pymysql/cursors.py:165: Warning: (1831, 'Duplicate index `block_device_mapping_instance_uuid_virtual_name_device_name_idx`. This is deprecated and will be disallowed in a future release')
@@ -712,7 +709,7 @@ su -s /bin/sh -c "nova-manage db sync" nova
 
 su -s /bin/sh -c "nova-manage cell_v2 list_cells" nova
 
-#
+# 서비스 재시작
 service nova-api restart
 service nova-consoleauth restart
 service nova-scheduler restart
@@ -721,10 +718,14 @@ service nova-novncproxy restart
 ```
 
 ### Compute Node
+
+- Openstack에 Nova 설정
+
 ```bash
+# 서비스 설치
 apt install nova-compute
 
-#
+# 환경 설정
 vi /etc/nova/nova.conf
 >
 [DEFAULT]
@@ -746,8 +747,7 @@ project_name = service
 username = nova
 password = stack
 
-
-#
+# 환경설정
 vi /etc/nova/nova.conf
 >
 [vnc]
@@ -772,18 +772,21 @@ auth_url = http://controller:5000/v3
 username = placement
 password = stack
 
-#
+# 가상화 고속
 egrep -c '(vmx|svm)' /proc/cpuinfo
 
+# 환경설정
 vi /etc/nova/nova-compute.conf
 >
 [libvirt]
 virt_type = qemu
 
-#
+# 서비스 재시작
 service nova-compute restart
+```
 
-# controller node
+### Controller Node에 Compute Node 등록
+```bash
 . admin-openrc
 su -s /bin/sh -c "nova-manage cell_v2 discover_hosts --verbose" nova
 
