@@ -257,7 +257,7 @@ systemctl restart etcd
 
 ## 1. _Identity service (keystone)_
 
-### 데이터베이스에 서비스 등록
+### 데이터베이스에 keystone 등록
 ```bash
 mysql
 
@@ -385,6 +385,8 @@ openstack token issue
 
 
 ## 2. _Image service (glance)_
+
+### 데이터베이스에 glance 등록
 ```bash
 mysql
 
@@ -399,7 +401,11 @@ GRANT ALL PRIVILEGES ON glance.* TO 'glance'@'%' \
 flush privileges;
 
 exit
+```
 
+### Openstack 설정
+
+```bash
 #
 . admin-openrc
 
@@ -418,11 +424,14 @@ openstack endpoint create --region RegionOne \
 
 openstack endpoint create --region RegionOne \
   image admin http://controller:9292
+```
 
-
-#
+### Glance 서비스 설치 및 설정
+```bash
+# 서비스 설치
 apt install glance
 
+# 환경설정
 vi /etc/glance/glance-api.conf
 >
 [database]
@@ -447,10 +456,16 @@ stores = file,http
 default_store = file
 filesystem_store_datadir = /var/lib/glance/images/
 
-#
+# 데이터베이스 등록
 su -s /bin/sh -c "glance-manage db_sync" glance
-service glance-api restart
 
+# 서비스 재시작
+service glance-api restart
+```
+
+Openstack의 glance 설정
+
+```bash
 #
 . admin-openrc
 
