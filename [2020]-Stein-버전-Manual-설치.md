@@ -584,8 +584,10 @@ openstack --os-placement-api-version 1.6 trait list --sort-column name
 ## 4. _Compute service (nova)_
 
 ### Controller Node
-```bash
 
+- 데이터베이스에 nova 등록
+
+```bash
 mysql
 
 CREATE DATABASE nova_api;
@@ -610,7 +612,11 @@ GRANT ALL PRIVILEGES ON nova_cell0.* TO 'nova'@'%' \
 flush privileges;
 
 exit
+```
 
+- Openstack에 Nova 등록
+
+```bash
 #
 . admin-openrc
 
@@ -630,7 +636,10 @@ openstack endpoint create --region RegionOne \
 
 openstack endpoint create --region RegionOne \
   compute admin http://controller:8774/v2.1
-
+```
+- Nova 서비스 설치 및 설정
+ 
+```bash
 #
 apt install nova-api nova-conductor nova-consoleauth \
   nova-novncproxy nova-scheduler
