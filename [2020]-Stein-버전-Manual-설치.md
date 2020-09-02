@@ -526,7 +526,7 @@ openstack role add --project service --user placement admin
 openstack service create --name placement \
   --description "Placement API" placement
 
-# placement endpoint 설정
+# Placement endpoint 설정
 openstack endpoint create --region RegionOne \
   placement public http://controller:8778
 
@@ -537,7 +537,7 @@ openstack endpoint create --region RegionOne \
   placement admin http://controller:8778
 ```
 
-### placement 서비스 설치 및 설정
+### Placement 서비스 설치 및 설정
 ```bash
 # 패키지 설치 
 apt install placement-api
@@ -801,9 +801,7 @@ discover_hosts_in_cells_interval = 300
 . admin-openrc
 
 openstack compute service list
-
 openstack catalog list
-
 openstack image list
 
 nova-status upgrade check
@@ -811,12 +809,12 @@ nova-status upgrade check
 
 <br>
 
-
 ## 5. _Networking service (neutron)_
 ### Controller Node
+- 데이터베이스에 Neutron 등록
+
 ```bash
 mysql -u root -p
-
 
 CREATE DATABASE neutron;
 
@@ -828,7 +826,10 @@ GRANT ALL PRIVILEGES ON neutron.* TO 'neutron'@'%' \
 
 flush privileges;
 exit
+```
 
+Openstack에 Neutron 등록
+```bash
 #
 . admin-openrc
 
@@ -839,8 +840,7 @@ openstack role add --project service --user neutron admin
 openstack service create --name neutron \
   --description "OpenStack Networking" network
 
-
-#
+# endpoint 생성
 openstack endpoint create --region RegionOne \
   network public http://controller:9696
 
@@ -849,13 +849,16 @@ openstack endpoint create --region RegionOne \
 
 openstack endpoint create --region RegionOne \
   network admin http://controller:9696
+```
 
-# Networking Option 2: Self-service networks
+- Networking Option 2: Self-service networks
+```bash
+# 서비스 설치 및 설정
 apt install neutron-server neutron-plugin-ml2 \
   neutron-linuxbridge-agent neutron-l3-agent neutron-dhcp-agent \
   neutron-metadata-agent
 
-# 
+# 환경설정
 vi /etc/neutron/neutron.conf
 >
 [database]
@@ -894,7 +897,7 @@ password = stack
 [oslo_concurrency]
 lock_path = /var/lib/neutron/tmp
 
-#
+# ml2 설정
 vi /etc/neutron/plugins/ml2/ml2_conf.ini
 >
 [ml2]
@@ -912,7 +915,7 @@ vni_ranges = 1:1000
 [securitygroup]
 enable_ipset = true
 
-# 
+# 브리지 설정
 vi /etc/neutron/plugins/ml2/linuxbridge_agent.ini
 >
 [linux_bridge]
@@ -927,11 +930,11 @@ l2_population = true
 enable_security_group = true
 firewall_driver = neutron.agent.linux.iptables_firewall.IptablesFirewallDriver
 
-#
+# 
 sysctl net.bridge.bridge-nf-call-iptables
 sysctl net.br:idge.bridge-nf-call-ip6tables
 
-#
+# 
 vi /etc/neutron/l3_agent.ini
 >
 [DEFAULT]
@@ -944,7 +947,9 @@ vi /etc/neutron/dhcp_agent.ini
 interface_driver = linuxbridge
 dhcp_driver = neutron.agent.linux.dhcp.Dnsmasq
 enable_isolated_metadata = true
-
+```
+- Neutron 서비스 설정
+```bash
 ##
 vi /etc/neutron/metadata_agent.ini
 >
@@ -968,11 +973,11 @@ password = stack
 service_metadata_proxy = true
 metadata_proxy_shared_secret = stack
 
-#
+# 데이터베이스 등록
 su -s /bin/sh -c "neutron-db-manage --config-file /etc/neutron/neutron.conf \
   --config-file /etc/neutron/plugins/ml2/ml2_conf.ini upgrade head" neutron
 
-#
+# 서비스 재설정
 service nova-api restart
 
 service neutron-server restart
@@ -984,6 +989,7 @@ service neutron-l3-agent restart
 ```
 
 ### Compute Node
+- Neutron 서비스 설치 및 설정
 ```bash
 apt install neutron-linuxbridge-agent
 
@@ -1007,9 +1013,10 @@ password = stack
 
 [oslo_concurrency]
 lock_path = /var/lib/neutron/tmp
+```
 
-# Networking Option 2: Self-service networks
-
+- Networking Option 2: Self-service networks
+```bash
 vi /etc/neutron/plugins/ml2/linuxbridge_agent.ini
 >
 [linux_bridge]
@@ -1042,7 +1049,7 @@ project_name = service
 username = neutron
 password = stack
 
-# 
+# 서비스 재시작
 service nova-compute restart
 service neutron-linuxbridge-agent restart
 ```
