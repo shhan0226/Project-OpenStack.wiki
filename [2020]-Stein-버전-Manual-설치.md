@@ -1111,7 +1111,7 @@ service apache2 reload
 ## 7. _Block Storage service (cinder)_
 
 ### Controller Node
-
+- 데이터베이스에 Cinder 등록
 ```bash
 mysql
 
@@ -1125,7 +1125,9 @@ GRANT ALL PRIVILEGES ON cinder.* TO 'cinder'@'%' \
 
 flush privileges;
 exit
-
+```
+Openstack에 Cinder 설정
+```bash
 #
 . admin-openrc
 
@@ -1139,8 +1141,7 @@ openstack service create --name cinderv2 \
 openstack service create --name cinderv3 \
   --description "OpenStack Block Storage" volumev3
 
-
-#
+# v2 endpoint 설정
 openstack endpoint create --region RegionOne \
   volumev2 public http://controller:8776/v2/%\(project_id\)s
 
@@ -1150,10 +1151,9 @@ openstack endpoint create --region RegionOne \
 openstack endpoint create --region RegionOne \
   volumev2 admin http://controller:8776/v2/%\(project_id\)s
 
-#
+# v3 endpoint 설정
 openstack endpoint create --region RegionOne \
   volumev3 public http://controller:8776/v3/%\(project_id\)s
-
 
 openstack endpoint create --region RegionOne \
   volumev3 internal http://controller:8776/v3/%\(project_id\)s
@@ -1161,7 +1161,8 @@ openstack endpoint create --region RegionOne \
 openstack endpoint create --region RegionOne \
   volumev3 admin http://controller:8776/v3/%\(project_id\)s
 
-#
+- Cinder 서비스 설치 및 설정
+```bash
 apt install cinder-api cinder-scheduler
 
 vi /etc/cinder/cinder.conf
@@ -1188,41 +1189,38 @@ password = stack
 [oslo_concurrency]
 lock_path = /var/lib/cinder/tmp
 
-#
+# 데이터베이스 등록
 su -s /bin/sh -c "cinder-manage db sync" cinder
 
-#
+# 환경설정
 vi /etc/nova/nova.conf
 >
 [cinder]
 os_region_name = RegionOne
 
-#
+# 서비스 재시작
 service nova-api restart
-
 service cinder-scheduler restart
 service apache2 restart
 ```
 
 ### Storage Node
 - 어떤 Node에 설치해도 상관 없음
+
+- Cinder서비스 설치 및 설정
 ```bash
 apt install lvm2 thin-provisioning-tools
 
 # Create the LVM
+pvcreate /dev/vdb
+vgcreate cinder-volumes /dev/vdb
 #pvcreate /dev/sdb
 #vgcreate cinder-volumes /dev/sdb
 
-pvcreate /dev/vdb
-vgcreate cinder-volumes /dev/vdb
-
-
-
-#
+# 환경설정
 vi /etc/lvm/lvm.conf
 >
 devices {
-...
 filter = [ "a/vdb/", "r/.*/"]
 # filter = [ "a/sda/", "a/sdb/", "r/.*/"]
 
@@ -1230,12 +1228,12 @@ filter = [ "a/vdb/", "r/.*/"]
 #data_alignment_offset_detection = 1
 #thin_pool_metadata_require_separate_pvs = 0
 #thin_pool_autoextend_threshold = 100
-
 }
 
-#
+# Cinder 서비스 설치
 apt install cinder-volume
 
+# 환경설정
 vi /etc/cinder/cinder.conf
 >
 [database]
@@ -1247,7 +1245,6 @@ auth_strategy = keystone
 my_ip = MANAGEMENT_INTERFACE_IP_ADDRESS(192.168.10.11)
 enabled_backends = lvm
 glance_api_servers = http://controller:9292
-
 
 [keystone_authtoken]
 www_authenticate_uri = http://controller:5000
@@ -1269,16 +1266,16 @@ target_helper = tgtadm
 [oslo_concurrency]
 lock_path = /var/lib/cinder/tmp
 
-# 
+# 서비스 재시작
 service tgt restart
 service cinder-volume restart
 ```
 ### backup service (block storage node, 안해도 됨)
-
 ```bash
+# 패키지 설치
 apt install cinder-backup
 
-#
+# 환경설정
 vi /etc/cinder/cinder.conf
 >
 [DEFAULT]
