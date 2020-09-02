@@ -320,7 +320,7 @@ export OS_AUTH_URL=http://controller:5000/v3
 export OS_IDENTITY_API_VERSION=3
 ```
 
-### Openstack 설정
+### Openstack에 Keystone 설정
 ```bash
 # 도메인 생성
 openstack domain create --description "An Example Domain" example
@@ -464,8 +464,7 @@ su -s /bin/sh -c "glance-manage db_sync" glance
 service glance-api restart
 ```
 
-Img 다운로드 및 등록
-
+### Img 다운로드 및 등록
 
 ```bash
 # 계정 확인
@@ -496,6 +495,9 @@ openstack image list
 
 
 ## 3. _Placement service_ 
+
+### 데이터베이스에 Placement 등록
+
 ```bash
 mysql
 
@@ -510,8 +512,11 @@ GRANT ALL PRIVILEGES ON placement.* TO 'placement'@'%' \
 flush privileges;
 
 exit
+```
 
-#
+### Openstack에 Placement 설정
+```bash
+# placement 등록 및 설정
 . admin-openrc
 
 openstack user create --domain default --password-prompt placement
@@ -521,7 +526,7 @@ openstack role add --project service --user placement admin
 openstack service create --name placement \
   --description "Placement API" placement
 
-#
+# placement endpoint 설정
 openstack endpoint create --region RegionOne \
   placement public http://controller:8778
 
@@ -530,10 +535,14 @@ openstack endpoint create --region RegionOne \
 
 openstack endpoint create --region RegionOne \
   placement admin http://controller:8778
+```
 
-#
+### placement 서비스 설치 및 설정
+```bash
+# 패키지 설치 
 apt install placement-api
 
+# 환경설정
 vi /etc/placement/placement.conf
 >
 [placement_database]
@@ -552,11 +561,11 @@ project_name = service
 username = placement
 password = stack
 
-#
+# 데이터베이스 등록
 su -s /bin/sh -c "placement-manage db sync" placement
-
 # 무시) /usr/lib/python3/dist-packages/pymysql/cursors.py:165: Warning: (1280, "Name 'alembic_version_pkc' ignored for PRIMARY key.")
 
+# 서비스 재시작
 service apache2 restart
 
 #
@@ -565,9 +574,7 @@ service apache2 restart
 placement-status upgrade check
 
 pip install osc-placement
-
 openstack --os-placement-api-version 1.2 resource class list --sort-column name
-
 openstack --os-placement-api-version 1.6 trait list --sort-column name
 ```
 
