@@ -62,10 +62,13 @@ Train 4.0.0 / Stein 3.18.0 / Rocky 3.16.0 / Queens 3.14.0 / Pike 3.12.0  Ocata 3
 
 
 ## 0. _기본 패키지 설치_
+- 기본 패키지는 Controller Node에 설치한다.
 
 ### [Security](https://docs.openstack.org/install-guide/environment-security.html)
 - `For OpenStack services, this guide uses SERVICE_PASS to reference service account passwords and SERVICE_DBPASS to reference database passwords.` <br>
 : 서비스 계정에는 SERVICE_PASS를 사용하고, 데이터베이스에는 SERVICE_DBPASS를 사용한다.
+
+- 프로젝트의 기본 비밀번호는 "stack"으로 설정한다. stack을 설정할 리스트는 아래와 같다.
 
 |Password name|Description|
 |-------------|-----------|
@@ -160,9 +163,50 @@ service chrony restart
 
 - Compute Node 설정
 ```bash
+# chrony 패키지 설치
+apt install chrony
 
+# 환경 설정
+vi /etc/chrony/chrony.conf
+>
+server controller iburst
+
+# 서비스 재시작
+service chrony restart
+```
+
+- 동작 확인
+```bash
+chronyc sources
+```
 
 ### SQL database
+```bash
+# 패키지 설치
+apt install mariadb-server python3-pymysql
+
+# 환경설정
+vi /etc/mysql/mariadb.conf.d/99-openstack.cnf
+>
+[mysqld]
+bind-address = 192.168.10.11
+
+default-storage-engine = innodb
+innodb_file_per_table = on
+max_connections = 4096
+collation-server = utf8_general_ci
+character-set-server = utf8
+
+# 서비스 재시작
+service mysql restart
+```
+
+```bash
+# MariaDB 초기 설정
+# 모두 Y해주고, 패스워드만 stack으로 설정한다.
+mysql_secure_installation
+```
+
 
 ### Message queue
 
