@@ -63,7 +63,11 @@ Train 4.0.0 / Stein 3.18.0 / Rocky 3.16.0 / Queens 3.14.0 / Pike 3.12.0  Ocata 3
 
 ## 0. _기본 패키지 설치_
 
-### Security
+### [Security](https://docs.openstack.org/install-guide/environment-security.html)
+- `For OpenStack services, this guide uses SERVICE_PASS to reference service account passwords and SERVICE_DBPASS to reference database passwords.` <br>
+: 서비스 계정에는 SERVICE_PASS를 사용하고, 데이터베이스에는 SERVICE_DBPASS를 사용한다.
+![PASS](/home/han/Pictures/PASS.png)
+
 
 
 ### Host networking
