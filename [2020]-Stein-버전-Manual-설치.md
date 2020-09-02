@@ -1064,30 +1064,6 @@ apt install openstack-dashboard
 # 환경설정
 vi /etc/openstack-dashboard/local_settings.py
 >
-OPENSTACK_HOST = "192.168.10.11"
-ALLOWED_HOSTS = '*'
-# SESSION_ENGINE = 'django.contrib.sessions.backends.cache'
-
-#CACHES = {
-#    'default': {
-#         'BACKEND': 'django.core.cache.backends.memcached.MemcachedCache',
-         'LOCATION': '192.168.10.11:11211',
-#    }
-#}
-
-OPENSTACK_KEYSTONE_URL = "http://%s:5000/v3" % OPENSTACK_HOST
-OPENSTACK_KEYSTONE_MULTIDOMAIN_SUPPORT = True
-OPENSTACK_KEYSTONE_DEFAULT_DOMAIN = 'default'
-OPENSTACK_KEYSTONE_DEFAULT_ROLE = "user"
-
-OPENSTACK_API_VERSIONS = {
-    "identity": 3,
-    "image": 2,
-    "volume": 3,
-}
-
-TIME_ZONE = "Asia/Seoul"
-
 #OPENSTACK_NEUTRON_NETWORK = {
 #    ...
 #    'enable_router': False,
@@ -1100,6 +1076,30 @@ TIME_ZONE = "Asia/Seoul"
 #    'enable_vpn': False,
 #    'enable_fip_topology_check': False,
 #}
+
+# SESSION_ENGINE = 'django.contrib.sessions.backends.cache'
+
+#CACHES = {
+#    'default': {
+#         'BACKEND': 'django.core.cache.backends.memcached.MemcachedCache',
+         'LOCATION': '192.168.10.11:11211',
+#    }
+#}
+
+OPENSTACK_HOST = "192.168.10.11"
+ALLOWED_HOSTS = '*'
+
+OPENSTACK_KEYSTONE_URL = "http://%s:5000/v3" % OPENSTACK_HOST
+OPENSTACK_KEYSTONE_MULTIDOMAIN_SUPPORT = True
+OPENSTACK_KEYSTONE_DEFAULT_DOMAIN = 'default'
+OPENSTACK_KEYSTONE_DEFAULT_ROLE = "user"
+TIME_ZONE = "Asia/Seoul"
+
+OPENSTACK_API_VERSIONS = {
+    "identity": 3,
+    "image": 2,
+    "volume": 3,
+}
 
 # 아파치 설정
 vi /etc/apache2/conf-available/openstack-dashboard.conf
