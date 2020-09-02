@@ -68,7 +68,7 @@ Train 4.0.0 / Stein 3.18.0 / Rocky 3.16.0 / Queens 3.14.0 / Pike 3.12.0  Ocata 3
 - `For OpenStack services, this guide uses SERVICE_PASS to reference service account passwords and SERVICE_DBPASS to reference database passwords.` <br>
 : 서비스 계정에는 SERVICE_PASS를 사용하고, 데이터베이스에는 SERVICE_DBPASS를 사용한다.
 
-- 프로젝트의 기본 비밀번호는 "stack"으로 설정한다. stack을 설정할 리스트는 아래와 같다.
+- 프로젝트의 기본 비밀번호는 "stack"으로 설정한다. stack으로 설정할 비밀번호 리스트는 아래와 같다.
 
 |Password name|Description|
 |-------------|-----------|
@@ -207,31 +207,557 @@ service mysql restart
 mysql_secure_installation
 ```
 
-
 ### Message queue
+```bash
+# 패키지 설치
+apt install rabbitmq-server
+
+# rabbitmqctl add_user openstack RABBIT_PASS
+rabbitmqctl add_user openstack stack
+
+rabbitmqctl set_permissions openstack ".*" ".*" ".*"
+```
 
 ### Memcached
+```bash
+# 패키지 설치
+apt install memcached python3-memcache
 
+# 환경 설정
+vi /etc/memcached.conf
+>
+-l 192.168.10.11
+
+# 서비스 재시작
+service memcached restart
+```
 ### Etcd
+```bash
+# 패키지 설치
+apt install etcd
 
+# 환경설정
+vi /etc/default/etcd
+>
+ETCD_NAME="controller"
+ETCD_DATA_DIR="/var/lib/etcd"
+ETCD_INITIAL_CLUSTER_STATE="new"
+ETCD_INITIAL_CLUSTER_TOKEN="etcd-cluster-01"
+ETCD_INITIAL_CLUSTER="controller=http://192.168.10.11:2380"
+ETCD_INITIAL_ADVERTISE_PEER_URLS="http://192.168.10.11:2380"
+ETCD_ADVERTISE_CLIENT_URLS="http://192.168.10.11:2379"
+ETCD_LISTEN_PEER_URLS="http://0.0.0.0:2380"
+ETCD_LISTEN_CLIENT_URLS="http://192.168.10.11:2379"
+
+# 서비스 등록 및 재시작
+systemctl enable etcd
+systemctl restart etcd
+```
 <br>
 
 ## 1. _Identity service (keystone)_
+```bash
+mysql
+
+CREATE DATABASE keystone;
+
+GRANT ALL PRIVILEGES ON keystone.* TO 'keystone'@'localhost' \
+IDENTIFIED BY 'stack';
+
+GRANT ALL PRIVILEGES ON keystone.* TO 'keystone'@'%' \
+IDENTIFIED BY 'stack';
+
+flush privileges;
+
+exit
+
+#
+apt install keystone
+
+vi /etc/keystone/keystone.conf
+>
+[database]
+connection = mysql+pymysql://keystone:stack@controller/keystone
+
+[token]
+provider = fernet
+
+#
+su -s /bin/sh -c "keystone-manage db_sync" keystone
+
+keystone-manage fernet_setup --keystone-user keystone --keystone-group keystone
+
+keystone-manage credential_setup --keystone-user keystone --keystone-group keystone
+
+#
+keystone-manage bootstrap --bootstrap-password stack \
+  --bootstrap-admin-url http://controller:5000/v3/ \
+  --bootstrap-internal-url http://controller:5000/v3/ \
+  --bootstrap-public-url http://controller:5000/v3/ \
+  --bootstrap-region-id RegionOne
+
+#
+vi /etc/apache2/apache2.conf
+>
+ServerName controller
+
+#
+service apache2 restart
+
+#
+export OS_USERNAME=admin
+export OS_PASSWORD=stack
+export OS_PROJECT_NAME=admin
+export OS_USER_DOMAIN_NAME=Default
+export OS_PROJECT_DOMAIN_NAME=Default
+export OS_AUTH_URL=http://controller:5000/v3
+export OS_IDENTITY_API_VERSION=3
+
+#
+openstack domain create --description "An Example Domain" example
+
+openstack project create --domain default \
+  --description "Service Project" service
+
+openstack project create --domain default \
+  --description "Demo Project" myproject
+
+openstack user create --domain default \
+  --password-prompt myuser
+
+openstack role create myrole
+
+openstack role add --project myproject --user myuser myrole
+
+#
+unset OS_AUTH_URL OS_PASSWORD
+
+openstack --os-auth-url http://controller:5000/v3 \
+  --os-project-domain-name Default --os-user-domain-name Default \
+  --os-project-name admin --os-username admin token issue
+
+openstack --os-auth-url http://controller:5000/v3 \
+  --os-project-domain-name Default --os-user-domain-name Default \
+  --os-project-name myproject --os-username myuser token issue
+
+#
+vi admin-openrc
+>
+export OS_PROJECT_DOMAIN_NAME=Default
+export OS_USER_DOMAIN_NAME=Default
+export OS_PROJECT_NAME=admin
+export OS_USERNAME=admin
+export OS_PASSWORD=stack
+export OS_AUTH_URL=http://controller:5000/v3
+export OS_IDENTITY_API_VERSION=3
+export OS_IMAGE_API_VERSION=2
+
+vi demo-openrc
+>
+export OS_PROJECT_DOMAIN_NAME=Default
+export OS_USER_DOMAIN_NAME=Default
+export OS_PROJECT_NAME=myproject
+export OS_USERNAME=myuser
+export OS_PASSWORD=stack
+export OS_AUTH_URL=http://controller:5000/v3
+export OS_IDENTITY_API_VERSION=3
+export OS_IMAGE_API_VERSION=2
+
+. admin-openrc
+
+openstack token issue
+```
 
 <br>
 
 
 ## 2. _Image service (glance)_
+```bash
+mysql
+
+CREATE DATABASE glance;
+
+GRANT ALL PRIVILEGES ON glance.* TO 'glance'@'localhost' \
+  IDENTIFIED BY 'stack';
+
+GRANT ALL PRIVILEGES ON glance.* TO 'glance'@'%' \
+  IDENTIFIED BY 'stack';
+
+flush privileges;
+
+exit
+
+#
+. admin-openrc
+
+openstack user create --domain default --password-prompt glance
+
+openstack role add --project service --user glance admin
+
+openstack service create --name glance \
+  --description "OpenStack Image" image
+
+openstack endpoint create --region RegionOne \
+  image public http://controller:9292
+
+openstack endpoint create --region RegionOne \
+  image internal http://controller:9292
+
+openstack endpoint create --region RegionOne \
+  image admin http://controller:9292
+
+
+#
+apt install glance
+
+vi /etc/glance/glance-api.conf
+>
+[database]
+connection = mysql+pymysql://glance:stack@controller/glance
+
+[keystone_authtoken]
+www_authenticate_uri = http://controller:5000
+auth_url = http://controller:5000
+memcached_servers = controller:11211
+auth_type = password
+project_domain_name = Default
+user_domain_name = Default
+project_name = service
+username = glance
+password = stack
+
+[paste_deploy]
+flavor = keystone
+
+[glance_store]
+stores = file,http
+default_store = file
+filesystem_store_datadir = /var/lib/glance/images/
+
+#
+su -s /bin/sh -c "glance-manage db_sync" glance
+service glance-api restart
+
+#
+. admin-openrc
+
+wget http://download.cirros-cloud.net/0.4.0/cirros-0.4.0-x86_64-disk.img
+
+openstack image create "cirros" \
+  --file cirros-0.4.0-x86_64-disk.img \
+  --disk-format qcow2 --container-format bare \
+  --public
+
+openstack image list
+
+#
+
+wget https://cloud.centos.org/centos/7/images/CentOS-7-x86_64-GenericCloud.qcow2
+
+openstack image create "centos7" \
+  --file CentOS-7-x86_64-GenericCloud.qcow2 \
+  --disk-format qcow2 --public
+
+openstack image list
+```
 
 <br>
 
 
 ## 3. _Placement service_ 
+```bash
+mysql
+
+CREATE DATABASE placement;
+
+GRANT ALL PRIVILEGES ON placement.* TO 'placement'@'localhost' \
+  IDENTIFIED BY 'stack';
+
+GRANT ALL PRIVILEGES ON placement.* TO 'placement'@'%' \
+  IDENTIFIED BY 'stack';
+
+flush privileges;
+
+exit
+
+#
+. admin-openrc
+
+openstack user create --domain default --password-prompt placement
+
+openstack role add --project service --user placement admin
+
+openstack service create --name placement \
+  --description "Placement API" placement
+
+#
+openstack endpoint create --region RegionOne \
+  placement public http://controller:8778
+
+openstack endpoint create --region RegionOne \
+  placement internal http://controller:8778
+
+openstack endpoint create --region RegionOne \
+  placement admin http://controller:8778
+
+#
+apt install placement-api
+
+vi /etc/placement/placement.conf
+>
+[placement_database]
+connection = mysql+pymysql://placement:stack@controller/placement
+
+[api]
+auth_strategy = keystone
+
+[keystone_authtoken]
+auth_url = http://controller:5000/v3
+memcached_servers = controller:11211
+auth_type = password
+project_domain_name = Default
+user_domain_name = Default
+project_name = service
+username = placement
+password = stack
+
+#
+su -s /bin/sh -c "placement-manage db sync" placement
+
+# 무시) /usr/lib/python3/dist-packages/pymysql/cursors.py:165: Warning: (1280, "Name 'alembic_version_pkc' ignored for PRIMARY key.")
+
+service apache2 restart
+
+#
+. admin-openrc
+
+placement-status upgrade check
+
+pip install osc-placement
+
+openstack --os-placement-api-version 1.2 resource class list --sort-column name
+
+openstack --os-placement-api-version 1.6 trait list --sort-column name
+```
 
 <br>
 
 
 ## 4. _Compute service (nova)_
+
+### Controller Node
+```bash
+
+mysql
+
+CREATE DATABASE nova_api;
+CREATE DATABASE nova;
+CREATE DATABASE nova_cell0;
+
+GRANT ALL PRIVILEGES ON nova_api.* TO 'nova'@'localhost' \
+  IDENTIFIED BY 'stack';
+GRANT ALL PRIVILEGES ON nova_api.* TO 'nova'@'%' \
+  IDENTIFIED BY 'stack';
+
+GRANT ALL PRIVILEGES ON nova.* TO 'nova'@'localhost' \
+  IDENTIFIED BY 'stack';
+GRANT ALL PRIVILEGES ON nova.* TO 'nova'@'%' \
+  IDENTIFIED BY 'stack';
+
+GRANT ALL PRIVILEGES ON nova_cell0.* TO 'nova'@'localhost' \
+  IDENTIFIED BY 'stack';
+GRANT ALL PRIVILEGES ON nova_cell0.* TO 'nova'@'%' \
+  IDENTIFIED BY 'stack';
+
+flush privileges;
+
+exit
+
+#
+. admin-openrc
+
+openstack user create --domain default --password-prompt nova
+
+openstack role add --project service --user nova admin
+
+openstack service create --name nova \
+  --description "OpenStack Compute" compute
+
+#
+openstack endpoint create --region RegionOne \
+  compute public http://controller:8774/v2.1
+
+openstack endpoint create --region RegionOne \
+  compute internal http://controller:8774/v2.1
+
+openstack endpoint create --region RegionOne \
+  compute admin http://controller:8774/v2.1
+
+#
+apt install nova-api nova-conductor nova-consoleauth \
+  nova-novncproxy nova-scheduler
+
+#
+vi /etc/nova/nova.conf
+>
+[api_database]
+connection = mysql+pymysql://nova:stack@controller/nova_api
+
+[database]
+connection = mysql+pymysql://nova:stack@controller/nova
+
+[DEFAULT]
+transport_url = rabbit://openstack:stack@controller
+my_ip = 192.168.200.11
+use_neutron = true
+firewall_driver = nova.virt.firewall.NoopFirewallDriver
+
+[api]
+auth_strategy = keystone
+
+[keystone_authtoken]
+auth_url = http://controller:5000/v3
+memcached_servers = controller:11211
+auth_type = password
+project_domain_name = Default
+user_domain_name = Default
+project_name = service
+username = nova
+password = stack
+
+#
+vi /etc/nova/nova.conf
+>
+[vnc]
+enabled = true
+server_listen = $my_ip
+server_proxyclient_address = $my_ip
+
+[glance]
+api_servers = http://controller:9292
+
+[oslo_concurrency]
+lock_path = /var/lib/nova/tmp
+
+[placement]
+region_name = RegionOne
+project_domain_name = Default
+project_name = service
+auth_type = password
+user_domain_name = Default
+auth_url = http://controller:5000/v3
+username = placement
+password = stack
+
+#
+su -s /bin/sh -c "nova-manage api_db sync" nova
+
+su -s /bin/sh -c "nova-manage cell_v2 map_cell0" nova
+
+su -s /bin/sh -c "nova-manage cell_v2 create_cell --name=cell1 --verbose" nova
+
+su -s /bin/sh -c "nova-manage db sync" nova
+
+# 무시) /usr/lib/python3/dist-packages/pymysql/cursors.py:165: Warning: (1831, 'Duplicate index `block_device_mapping_instance_uuid_virtual_name_device_name_idx`. This is deprecated and will be disallowed in a future release')
+#  result = self._query(query)
+# /usr/lib/python3/dist-packages/pymysql/cursors.py:165: Warning: (1831, 'Duplicate index `uniq_instances0uuid`. This is deprecated and will be disallowed in a future release')
+#  result = self._query(query)
+
+su -s /bin/sh -c "nova-manage cell_v2 list_cells" nova
+
+#
+service nova-api restart
+service nova-consoleauth restart
+service nova-scheduler restart
+service nova-conductor restart
+service nova-novncproxy restart
+```
+
+### Compute Node
+```bash
+apt install nova-compute
+
+#
+vi /etc/nova/nova.conf
+>
+[DEFAULT]
+transport_url = rabbit://openstack:stack@controller
+my_ip = 192.168.200.12
+use_neutron = true
+firewall_driver = nova.virt.firewall.NoopFirewallDriver
+
+[api]
+auth_strategy = keystone
+
+[keystone_authtoken]
+auth_url = http://controller:5000/v3
+memcached_servers = controller:11211
+auth_type = password
+project_domain_name = Default
+user_domain_name = Default
+project_name = service
+username = nova
+password = stack
+
+
+#
+vi /etc/nova/nova.conf
+>
+[vnc]
+enabled = true
+server_listen = 0.0.0.0
+server_proxyclient_address = $my_ip
+novncproxy_base_url = http://controller:6080/vnc_auto.html
+
+[glance]
+api_servers = http://controller:9292
+
+[oslo_concurrency]
+lock_path = /var/lib/nova/tmp
+
+[placement]
+region_name = RegionOne
+project_domain_name = Default
+project_name = service
+auth_type = password
+user_domain_name = Default
+auth_url = http://controller:5000/v3
+username = placement
+password = stack
+
+#
+egrep -c '(vmx|svm)' /proc/cpuinfo
+
+vi /etc/nova/nova-compute.conf
+>
+[libvirt]
+virt_type = qemu
+
+#
+service nova-compute restart
+
+# controller node
+. admin-openrc
+su -s /bin/sh -c "nova-manage cell_v2 discover_hosts --verbose" nova
+
+vi /etc/nova/nova.conf
+>
+[scheduler]
+discover_hosts_in_cells_interval = 300
+```
+
+### Verify (Controller Node)
+```bash
+. admin-openrc
+
+openstack compute service list
+
+openstack catalog list
+
+openstack image list
+
+nova-status upgrade check
+```
 
 <br>
 
