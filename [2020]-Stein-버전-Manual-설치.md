@@ -1,7 +1,7 @@
 ## 개요
 프로젝트 구성도는 그림과 같다.
 
-![pig1](./[2020]_Stein_버전_Manual_설치/pig.gif)
+![p1](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D_Stein_%EB%B2%84%EC%A0%84_Manual_%EC%84%A4%EC%B9%98/p1.gif?raw=true)
 
 <br>
 
