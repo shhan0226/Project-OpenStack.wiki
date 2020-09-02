@@ -763,17 +763,467 @@ nova-status upgrade check
 
 
 ## 5. _Networking service (neutron)_
+### Controller Node
+```bash
+mysql -u root -p
+
+
+CREATE DATABASE neutron;
+
+GRANT ALL PRIVILEGES ON neutron.* TO 'neutron'@'localhost' \
+  IDENTIFIED BY 'stack';
+
+GRANT ALL PRIVILEGES ON neutron.* TO 'neutron'@'%' \
+  IDENTIFIED BY 'stack';
+
+flush privileges;
+exit
+
+#
+. admin-openrc
+
+openstack user create --domain default --password-prompt neutron
+
+openstack role add --project service --user neutron admin
+
+openstack service create --name neutron \
+  --description "OpenStack Networking" network
+
+
+#
+openstack endpoint create --region RegionOne \
+  network public http://controller:9696
+
+openstack endpoint create --region RegionOne \
+  network internal http://controller:9696
+
+openstack endpoint create --region RegionOne \
+  network admin http://controller:9696
+
+# Networking Option 2: Self-service networks
+apt install neutron-server neutron-plugin-ml2 \
+  neutron-linuxbridge-agent neutron-l3-agent neutron-dhcp-agent \
+  neutron-metadata-agent
+
+# 
+vi /etc/neutron/neutron.conf
+>
+[database]
+connection = mysql+pymysql://neutron:stack@controller/neutron
+
+[DEFAULT]
+core_plugin = ml2
+service_plugins = router
+allow_overlapping_ips = true
+transport_url = rabbit://openstack:stack@controller
+auth_strategy = keystone
+notify_nova_on_port_status_changes = true
+notify_nova_on_port_data_changes = true
+
+[keystone_authtoken]
+www_authenticate_uri = http://controller:5000
+auth_url = http://controller:5000
+memcached_servers = controller:11211
+auth_type = password
+project_domain_name = default
+user_domain_name = default
+project_name = service
+username = neutron
+password = stack
+
+[nova]
+auth_url = http://controller:5000
+auth_type = password
+project_domain_name = default
+user_domain_name = default
+region_name = RegionOne
+project_name = service
+username = nova
+password = stack
+
+[oslo_concurrency]
+lock_path = /var/lib/neutron/tmp
+
+#
+vi /etc/neutron/plugins/ml2/ml2_conf.ini
+>
+[ml2]
+type_drivers = flat,vlan,vxlan
+tenant_network_types = vxlan
+mechanism_drivers = linuxbridge,l2population
+extension_drivers = port_security
+
+[ml2_type_flat]
+flat_networks = provider
+
+[ml2_type_vxlan]
+vni_ranges = 1:1000
+
+[securitygroup]
+enable_ipset = true
+
+# 
+vi /etc/neutron/plugins/ml2/linuxbridge_agent.ini
+>
+[linux_bridge]
+physical_interface_mappings = provider:enp0s8
+
+[vxlan]
+enable_vxlan = true
+local_ip = 192.168.200.11
+l2_population = true
+
+[securitygroup]
+enable_security_group = true
+firewall_driver = neutron.agent.linux.iptables_firewall.IptablesFirewallDriver
+
+#
+sysctl net.bridge.bridge-nf-call-iptables
+sysctl net.br:idge.bridge-nf-call-ip6tables
+
+#
+vi /etc/neutron/l3_agent.ini
+>
+[DEFAULT]
+interface_driver = linuxbridge
+
+#
+vi /etc/neutron/dhcp_agent.ini
+>
+[DEFAULT]
+interface_driver = linuxbridge
+dhcp_driver = neutron.agent.linux.dhcp.Dnsmasq
+enable_isolated_metadata = true
+
+##
+vi /etc/neutron/metadata_agent.ini
+>
+[DEFAULT]
+nova_metadata_host = controller
+metadata_proxy_shared_secret = stack
+
+vi /etc/nova/nova.conf
+>
+[neutron]
+# ...
+url = http://controller:9696
+auth_url = http://controller:5000
+auth_type = password
+project_domain_name = default
+user_domain_name = default
+region_name = RegionOne
+project_name = service
+username = neutron
+password = stack
+service_metadata_proxy = true
+metadata_proxy_shared_secret = stack
+
+#
+su -s /bin/sh -c "neutron-db-manage --config-file /etc/neutron/neutron.conf \
+  --config-file /etc/neutron/plugins/ml2/ml2_conf.ini upgrade head" neutron
+
+#
+service nova-api restart
+
+service neutron-server restart
+service neutron-linuxbridge-agent restart
+service neutron-dhcp-agent restart
+service neutron-metadata-agent restart
+
+service neutron-l3-agent restart
+```
+
+### Compute Node
+```bash
+apt install neutron-linuxbridge-agent
+
+#
+vi /etc/neutron/neutron.conf
+>
+[DEFAULT]
+transport_url = rabbit://openstack:stack@controller
+auth_strategy = keystone
+
+[keystone_authtoken]
+www_authenticate_uri = http://controller:5000
+auth_url = http://controller:5000
+memcached_servers = controller:11211
+auth_type = password
+project_domain_name = default
+user_domain_name = default
+project_name = service
+username = neutron
+password = stack
+
+[oslo_concurrency]
+lock_path = /var/lib/neutron/tmp
+
+# Networking Option 2: Self-service networks
+
+vi /etc/neutron/plugins/ml2/linuxbridge_agent.ini
+>
+[linux_bridge]
+physical_interface_mappings = provider:enp0s8
+
+[vxlan]
+enable_vxlan = true
+local_ip = 192.168.200.12
+l2_population = true
+
+[securitygroup]
+enable_security_group = true
+firewall_driver = neutron.agent.linux.iptables_firewall.IptablesFirewallDriver
+
+#
+sysctl net.bridge.bridge-nf-call-iptables
+sysctl net.bridge.bridge-nf-call-ip6tables
+
+##
+vi /etc/nova/nova.conf
+>
+[neutron]
+url = http://controller:9696
+auth_url = http://controller:5000
+auth_type = password
+project_domain_name = default
+user_domain_name = default
+region_name = RegionOne
+project_name = service
+username = neutron
+password = stack
+
+# 
+service nova-compute restart
+service neutron-linuxbridge-agent restart
+```
 
 <br>
 
 
 ## 6. _Dashboard (horizon)_
+```bash
+apt install openstack-dashboard
+
+#
+vi /etc/openstack-dashboard/local_settings.py
+>
+OPENSTACK_HOST = "192.168.200.11"
+ALLOWED_HOSTS = '*'
+# SESSION_ENGINE = 'django.contrib.sessions.backends.cache'
+
+#CACHES = {
+#    'default': {
+#         'BACKEND': 'django.core.cache.backends.memcached.MemcachedCache',
+         'LOCATION': '192.168.200.11:11211',
+#    }
+#}
+
+OPENSTACK_KEYSTONE_URL = "http://%s:5000/v3" % OPENSTACK_HOST
+OPENSTACK_KEYSTONE_MULTIDOMAIN_SUPPORT = True
+OPENSTACK_KEYSTONE_DEFAULT_DOMAIN = 'default'
+OPENSTACK_KEYSTONE_DEFAULT_ROLE = "user"
+
+OPENSTACK_API_VERSIONS = {
+    "identity": 3,
+    "image": 2,
+    "volume": 3,
+}
+
+TIME_ZONE = "Asia/Seoul"
+
+#OPENSTACK_NEUTRON_NETWORK = {
+#    ...
+#    'enable_router': False,
+#    'enable_quotas': False,
+#    'enable_ipv6': False,
+#    'enable_distributed_router': False,
+#    'enable_ha_router': False,
+#    'enable_lb': False,
+#    'enable_firewall': False,
+#    'enable_vpn': False,
+#    'enable_fip_topology_check': False,
+#}
+
+
+#
+vi /etc/apache2/conf-available/openstack-dashboard.conf
+>
+WSGIApplicationGroup %{GLOBAL}
+
+#
+service apache2 reload
+```
+
 
 <br>
 
 
 ## 7. _Block Storage service (cinder)_
 
+### Controller Node
+
+```bash
+mysql
+
+CREATE DATABASE cinder;
+
+GRANT ALL PRIVILEGES ON cinder.* TO 'cinder'@'localhost' \
+  IDENTIFIED BY 'stack';
+
+GRANT ALL PRIVILEGES ON cinder.* TO 'cinder'@'%' \
+  IDENTIFIED BY 'stack';
+
+flush privileges;
+exit
+
+#
+. admin-openrc
+
+openstack user create --domain default --password-prompt cinder
+
+openstack role add --project service --user cinder admin
+
+openstack service create --name cinderv2 \
+  --description "OpenStack Block Storage" volumev2
+
+openstack service create --name cinderv3 \
+  --description "OpenStack Block Storage" volumev3
+
+
+#
+openstack endpoint create --region RegionOne \
+  volumev2 public http://controller:8776/v2/%\(project_id\)s
+
+openstack endpoint create --region RegionOne \
+  volumev2 internal http://controller:8776/v2/%\(project_id\)s
+
+openstack endpoint create --region RegionOne \
+  volumev2 admin http://controller:8776/v2/%\(project_id\)s
+
+#
+openstack endpoint create --region RegionOne \
+  volumev3 public http://controller:8776/v3/%\(project_id\)s
+
+
+openstack endpoint create --region RegionOne \
+  volumev3 internal http://controller:8776/v3/%\(project_id\)s
+
+openstack endpoint create --region RegionOne \
+  volumev3 admin http://controller:8776/v3/%\(project_id\)s
+
+#
+apt install cinder-api cinder-scheduler
+
+vi /etc/cinder/cinder.conf
+>
+[database]
+connection = mysql+pymysql://cinder:stack@controller/cinder
+
+[DEFAULT]
+transport_url = rabbit://openstack:stack@controller
+auth_strategy = keystone
+my_ip = 192.168.200.11
+
+[keystone_authtoken]
+www_authenticate_uri = http://controller:5000
+auth_url = http://controller:5000
+memcached_servers = controller:11211
+auth_type = password
+project_domain_name = default
+user_domain_name = default
+project_name = service
+username = cinder
+password = stack
+
+[oslo_concurrency]
+lock_path = /var/lib/cinder/tmp
+
+#
+su -s /bin/sh -c "cinder-manage db sync" cinder
+
+#
+vi /etc/nova/nova.conf
+>
+[cinder]
+os_region_name = RegionOne
+
+#
+service nova-api restart
+
+service cinder-scheduler restart
+service apache2 restart
+```
+
+### Storage Node
+- 어떤 Node에 설치해도 상관 없음
+```bash
+apt install lvm2 thin-provisioning-tools
+
+# Create the LVM
+#pvcreate /dev/sdb
+#vgcreate cinder-volumes /dev/sdb
+
+pvcreate /dev/vdb
+vgcreate cinder-volumes /dev/vdb
+
+
+
+#
+vi /etc/lvm/lvm.conf
+>
+devices {
+...
+filter = [ "a/vdb/", "r/.*/"]
+# filter = [ "a/sda/", "a/sdb/", "r/.*/"]
+
+#... 주석 처리
+#data_alignment_offset_detection = 1
+#thin_pool_metadata_require_separate_pvs = 0
+#thin_pool_autoextend_threshold = 100
+
+}
+
+#
+apt install cinder-volume
+
+vi /etc/cinder/cinder.conf
+>
+[database]
+connection = mysql+pymysql://cinder:stack@controller/cinder
+
+[DEFAULT]
+transport_url = rabbit://openstack:stack@controller
+auth_strategy = keystone
+my_ip = MANAGEMENT_INTERFACE_IP_ADDRESS(192.168.200.11)
+enabled_backends = lvm
+glance_api_servers = http://controller:9292
+
+
+[keystone_authtoken]
+www_authenticate_uri = http://controller:5000
+auth_url = http://controller:5000
+memcached_servers = controller:11211
+auth_type = password
+project_domain_name = default
+user_domain_name = default
+project_name = service
+username = cinder
+password = stack
+
+[lvm]
+volume_driver = cinder.volume.drivers.lvm.LVMVolumeDriver
+volume_group = cinder-volumes
+target_protocol = iscsi
+target_helper = tgtadm
+
+[oslo_concurrency]
+lock_path = /var/lib/cinder/tmp
+
+# 
+service tgt restart
+service cinder-volume restart
+
+```
 
 ***
 
