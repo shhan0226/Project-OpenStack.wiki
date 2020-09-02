@@ -256,6 +256,8 @@ systemctl restart etcd
 <br>
 
 ## 1. _Identity service (keystone)_
+
+### 데이터베이스에 서비스 등록
 ```bash
 mysql
 
@@ -270,10 +272,15 @@ IDENTIFIED BY 'stack';
 flush privileges;
 
 exit
+```
 
-#
+### KeyStone 서비스 설치 및 설정
+
+```bash
+# 서비스 설치
 apt install keystone
 
+# 환경설정
 vi /etc/keystone/keystone.conf
 >
 [database]
@@ -282,29 +289,28 @@ connection = mysql+pymysql://keystone:stack@controller/keystone
 [token]
 provider = fernet
 
-#
+# 데이터베이스 등록
 su -s /bin/sh -c "keystone-manage db_sync" keystone
 
 keystone-manage fernet_setup --keystone-user keystone --keystone-group keystone
-
 keystone-manage credential_setup --keystone-user keystone --keystone-group keystone
 
-#
+# keyston bootstrap
 keystone-manage bootstrap --bootstrap-password stack \
   --bootstrap-admin-url http://controller:5000/v3/ \
   --bootstrap-internal-url http://controller:5000/v3/ \
   --bootstrap-public-url http://controller:5000/v3/ \
   --bootstrap-region-id RegionOne
 
-#
+# 아파치 환경설정
 vi /etc/apache2/apache2.conf
 >
 ServerName controller
 
-#
+# 아파치 재시작
 service apache2 restart
 
-#
+# 사용자 환경등록
 export OS_USERNAME=admin
 export OS_PASSWORD=stack
 export OS_PROJECT_NAME=admin
@@ -312,24 +318,31 @@ export OS_USER_DOMAIN_NAME=Default
 export OS_PROJECT_DOMAIN_NAME=Default
 export OS_AUTH_URL=http://controller:5000/v3
 export OS_IDENTITY_API_VERSION=3
+```
 
-#
+### Openstack 설정
+```bash
+# 도메인 생성
 openstack domain create --description "An Example Domain" example
 
+# 프로젝트 생성
 openstack project create --domain default \
   --description "Service Project" service
 
 openstack project create --domain default \
   --description "Demo Project" myproject
 
+# 유저 생성
 openstack user create --domain default \
   --password-prompt myuser
 
+# role 생성
 openstack role create myrole
 
+# user에 role 등록
 openstack role add --project myproject --user myuser myrole
 
-#
+# token 설정
 unset OS_AUTH_URL OS_PASSWORD
 
 openstack --os-auth-url http://controller:5000/v3 \
@@ -340,7 +353,7 @@ openstack --os-auth-url http://controller:5000/v3 \
   --os-project-domain-name Default --os-user-domain-name Default \
   --os-project-name myproject --os-username myuser token issue
 
-#
+# 사용자 설정
 vi admin-openrc
 >
 export OS_PROJECT_DOMAIN_NAME=Default
