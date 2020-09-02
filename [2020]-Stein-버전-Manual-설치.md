@@ -386,7 +386,7 @@ openstack token issue
 
 ## 2. _Image service (glance)_
 
-### 데이터베이스에 glance 등록
+### 데이터베이스에 Glance 등록
 ```bash
 mysql
 
@@ -403,7 +403,7 @@ flush privileges;
 exit
 ```
 
-### Openstack 설정
+### Openstack에 Glance 설정
 
 ```bash
 #
@@ -427,6 +427,7 @@ openstack endpoint create --region RegionOne \
 ```
 
 ### Glance 서비스 설치 및 설정
+
 ```bash
 # 서비스 설치
 apt install glance
@@ -463,12 +464,14 @@ su -s /bin/sh -c "glance-manage db_sync" glance
 service glance-api restart
 ```
 
-Openstack의 glance 설정
+Img 다운로드 및 등록
+
 
 ```bash
-#
+# 계정 확인
 . admin-openrc
 
+# cirros 다운로드 및 등록
 wget http://download.cirros-cloud.net/0.4.0/cirros-0.4.0-x86_64-disk.img
 
 openstack image create "cirros" \
@@ -478,14 +481,14 @@ openstack image create "cirros" \
 
 openstack image list
 
-#
-
+# centos7 다운로드 및 등록
 wget https://cloud.centos.org/centos/7/images/CentOS-7-x86_64-GenericCloud.qcow2
 
 openstack image create "centos7" \
   --file CentOS-7-x86_64-GenericCloud.qcow2 \
   --disk-format qcow2 --public
 
+# image 리스트 확인
 openstack image list
 ```
 
