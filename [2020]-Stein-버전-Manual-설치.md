@@ -91,7 +91,7 @@ Train 4.0.0 / Stein 3.18.0 / Rocky 3.16.0 / Queens 3.14.0 / Pike 3.12.0  Ocata 3
 
 
 ### Host networking
-- NIC1(호스트전용): eth1/enp0s3/ens3: 192.168.200.0/24 → 설치시 호스트 설정시 입력
+- NIC1(호스트전용): eth1/enp0s3/ens3: 192.168.10.0/24 → 설치시 호스트 설정시 입력
 - NIC2(NAT Network, 브리지네트워크): eth2/enp0s8/ens4: 10.0.10.0/24 → provider:enp0s8
 
 |Node|Controller| |Node|Compute|
@@ -608,7 +608,7 @@ connection = mysql+pymysql://nova:stack@controller/nova
 
 [DEFAULT]
 transport_url = rabbit://openstack:stack@controller
-my_ip = 192.168.200.11
+my_ip = 192.168.10.11
 use_neutron = true
 firewall_driver = nova.virt.firewall.NoopFirewallDriver
 
@@ -682,7 +682,7 @@ vi /etc/nova/nova.conf
 >
 [DEFAULT]
 transport_url = rabbit://openstack:stack@controller
-my_ip = 192.168.200.12
+my_ip = 192.168.10.12
 use_neutron = true
 firewall_driver = nova.virt.firewall.NoopFirewallDriver
 
@@ -870,7 +870,7 @@ physical_interface_mappings = provider:enp0s8
 
 [vxlan]
 enable_vxlan = true
-local_ip = 192.168.200.11
+local_ip = 192.168.10.11
 l2_population = true
 
 [securitygroup]
@@ -967,7 +967,7 @@ physical_interface_mappings = provider:enp0s8
 
 [vxlan]
 enable_vxlan = true
-local_ip = 192.168.200.12
+local_ip = 192.168.10.12
 l2_population = true
 
 [securitygroup]
@@ -1007,14 +1007,14 @@ apt install openstack-dashboard
 #
 vi /etc/openstack-dashboard/local_settings.py
 >
-OPENSTACK_HOST = "192.168.200.11"
+OPENSTACK_HOST = "192.168.10.11"
 ALLOWED_HOSTS = '*'
 # SESSION_ENGINE = 'django.contrib.sessions.backends.cache'
 
 #CACHES = {
 #    'default': {
 #         'BACKEND': 'django.core.cache.backends.memcached.MemcachedCache',
-         'LOCATION': '192.168.200.11:11211',
+         'LOCATION': '192.168.10.11:11211',
 #    }
 #}
 
@@ -1122,7 +1122,7 @@ connection = mysql+pymysql://cinder:stack@controller/cinder
 [DEFAULT]
 transport_url = rabbit://openstack:stack@controller
 auth_strategy = keystone
-my_ip = 192.168.200.11
+my_ip = 192.168.10.11
 
 [keystone_authtoken]
 www_authenticate_uri = http://controller:5000
@@ -1194,7 +1194,7 @@ connection = mysql+pymysql://cinder:stack@controller/cinder
 [DEFAULT]
 transport_url = rabbit://openstack:stack@controller
 auth_strategy = keystone
-my_ip = MANAGEMENT_INTERFACE_IP_ADDRESS(192.168.200.11)
+my_ip = MANAGEMENT_INTERFACE_IP_ADDRESS(192.168.10.11)
 enabled_backends = lvm
 glance_api_servers = http://controller:9292
 
@@ -1222,8 +1222,26 @@ lock_path = /var/lib/cinder/tmp
 # 
 service tgt restart
 service cinder-volume restart
-
 ```
+### backup service (block storage node, 안해도 됨)
+
+```bash
+apt install cinder-backup
+
+#
+vi /etc/cinder/cinder.conf
+>
+[DEFAULT]
+backup_driver = cinder.backup.drivers.swift
+backup_swift_url = SWIFT_URL
+
+# 
+openstack catalog show object-store
+
+#
+service cinder-backup restart
+```
+
 
 ***
 
