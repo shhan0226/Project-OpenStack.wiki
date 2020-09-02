@@ -17,7 +17,7 @@ Manual 설치 참고자료 다음과 같다.
 <br>
 
 ## 설치 전 참고 사항
-- 프로젝트의 OpenStack 설치 환경은 ubuntu 18.04이다.
+- 프로젝트의 OpenStack 설치 환경은 [ubuntu 18.04.5 Server](https://releases.ubuntu.com/18.04.5/)이다.
   - [`OpenStack Queens is installable direct using Ubuntu 18.04 LTS.`](https://docs.openstack.org/install-guide/preface.html)
 
 - 프로젝트의 python 버전은 3.6.9이다.
@@ -66,13 +66,101 @@ Train 4.0.0 / Stein 3.18.0 / Rocky 3.16.0 / Queens 3.14.0 / Pike 3.12.0  Ocata 3
 ### [Security](https://docs.openstack.org/install-guide/environment-security.html)
 - `For OpenStack services, this guide uses SERVICE_PASS to reference service account passwords and SERVICE_DBPASS to reference database passwords.` <br>
 : 서비스 계정에는 SERVICE_PASS를 사용하고, 데이터베이스에는 SERVICE_DBPASS를 사용한다.
-![PASS](/home/han/Pictures/PASS.png)
 
+|Password name|Description|
+|-------------|-----------|
+|Database password (no variable used)|Root password for the database|
+|ADMIN_PASS|Password of user admin|
+|CINDER_DBPASS|Database password for the Block Storage service|
+|CINDER_PASS|Password of Block Storage service user cinder|
+|DASH_DBPASS|Database password for the Dashboard|
+|DEMO_PASS|Password of user demo|
+|GLANCE_DBPASS|Database password for Image service|
+|GLANCE_PASS|Password of Image service user glance|
+|KEYSTONE_DBPASS|Database password of Identity service|
+|METADATA_SECRET|Secret for the metadata proxy|
+|NEUTRON_DBPASS|Database password for the Networking service|
+|NEUTRON_PASS|Password of Networking service user neutron|
+|NOVA_DBPASS|Database password for Compute service|
+|NOVA_PASS|Password of Compute service user nova|
+|PLACEMENT_PASS|Password of the Placement service user placement|
+|RABBIT_PASS|Password of RabbitMQ user openstack|
 
 
 ### Host networking
+- NIC1(호스트전용): eth1/enp0s3/ens3: 192.168.200.0/24 → 설치시 호스트 설정시 입력
+- NIC2(NAT Network, 브리지네트워크): eth2/enp0s8/ens4: 10.0.10.0/24 → provider:enp0s8
+
+|Node|Controller| |Node|Compute|
+|----|----|----|----|----|
+|CPU|6 core|    |CPU|4 core|
+|memory|4 GB|    |memory|4 GB|
+|SSD|40 GB|    |SSD|40 GB|
+|NIC1|192.168.10.11/24|    |NIC1|192.168.10.12/24|
+|NIC2|10.0.10.11/24|    |NIC2|10.0.10.12/24|
+
+- ubuntu18.04.5에서는 Netplan을 이용하여 네트워크를 설정한다. (위의 기술된 내용에 따라 Controller Node와 Compute Node를 설정한다.)
+```bash
+vi /etc/netplan/00-installer-config.yaml
+> # Controller Node 설정
+network:
+  ethernets:
+    enp0s3:
+      addresses:
+      - 192.168.10.11/24
+      nameservers: {}
+    enp0s8:
+      dhcp4: false
+      addresses:
+      - 10.0.10.11/24
+      gateway4: 10.0.10.1
+      nameservers:
+        addresses: [8.8.8.8]
+  version: 2
+
+# 네트워크 적용
+netplan apply
+```
+
+- 호스트 설정을 수정한다.(Controller Node과 Compute Node 모두 동일하게 설정한다.)
+```bash
+vi /etc/hosts
+> # 아래 내용 추가
+192.168.10.11 controller
+192.168.10.12 compute
+```
 
 ### Network Time Protocol (NTP)
+- NTP를 설정하기 전에 인터넷이 되는지, Node 사이에 통신이 되는지 확인한다.
+```bash
+# 인터넷 확인
+ping 8.8.8.8
+pung www.google.com
+
+# Compute Node 확인
+ping 192.168.10.12
+ping compute # Controller Node에서 확인
+ping controller # Compute Node에서 확인
+```
+
+- Controller Node 설정
+```bash
+# chrony 패키지 설치
+apt install chrony 
+
+# 환경 설정
+vi /etc/chrony/chrony.conf
+>
+server 192.168.10.11 iburst
+allow 192.168.10.0/24
+
+# 서비스 재시작
+service chrony restart
+```
+
+- Compute Node 설정
+```bash
+
 
 ### SQL database
 
