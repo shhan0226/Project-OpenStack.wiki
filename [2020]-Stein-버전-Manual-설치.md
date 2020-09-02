@@ -1064,13 +1064,6 @@ apt install openstack-dashboard
 # 환경설정
 vi /etc/openstack-dashboard/local_settings.py
 >
-#CACHES = {
-#    'default': {
-#         'BACKEND': 'django.core.cache.backends.memcached.MemcachedCache',
-         'LOCATION': '192.168.10.11:11211',
-#    }
-#}
-
 OPENSTACK_HOST = "192.168.10.11"
 ALLOWED_HOSTS = '*'
 
@@ -1079,12 +1072,18 @@ OPENSTACK_KEYSTONE_MULTIDOMAIN_SUPPORT = True
 OPENSTACK_KEYSTONE_DEFAULT_DOMAIN = 'default'
 OPENSTACK_KEYSTONE_DEFAULT_ROLE = "user"
 TIME_ZONE = "Asia/Seoul"
-
 OPENSTACK_API_VERSIONS = {
     "identity": 3,
     "image": 2,
     "volume": 3,
 }
+
+#CACHES = {
+#    'default': {
+#         'BACKEND': 'django.core.cache.backends.memcached.MemcachedCache',
+         'LOCATION': '192.168.10.11:11211',
+#    }
+#}
 
 #OPENSTACK_NEUTRON_NETWORK = {
 #    ...
