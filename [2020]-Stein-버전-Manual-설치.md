@@ -1064,21 +1064,6 @@ apt install openstack-dashboard
 # 환경설정
 vi /etc/openstack-dashboard/local_settings.py
 >
-#OPENSTACK_NEUTRON_NETWORK = {
-#    ...
-#    'enable_router': False,
-#    'enable_quotas': False,
-#    'enable_ipv6': False,
-#    'enable_distributed_router': False,
-#    'enable_ha_router': False,
-#    'enable_lb': False,
-#    'enable_firewall': False,
-#    'enable_vpn': False,
-#    'enable_fip_topology_check': False,
-#}
-
-# SESSION_ENGINE = 'django.contrib.sessions.backends.cache'
-
 #CACHES = {
 #    'default': {
 #         'BACKEND': 'django.core.cache.backends.memcached.MemcachedCache',
@@ -1100,6 +1085,20 @@ OPENSTACK_API_VERSIONS = {
     "image": 2,
     "volume": 3,
 }
+
+#OPENSTACK_NEUTRON_NETWORK = {
+#    ...
+#    'enable_router': False,
+#    'enable_quotas': False,
+#    'enable_ipv6': False,
+#    'enable_distributed_router': False,
+#    'enable_ha_router': False,
+#    'enable_lb': False,
+#    'enable_firewall': False,
+#    'enable_vpn': False,
+#    'enable_fip_topology_check': False,
+#}
+# SESSION_ENGINE = 'django.contrib.sessions.backends.cache'
 
 # 아파치 설정
 vi /etc/apache2/conf-available/openstack-dashboard.conf
