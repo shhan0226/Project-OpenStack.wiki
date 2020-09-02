@@ -828,7 +828,7 @@ flush privileges;
 exit
 ```
 
-Openstack에 Neutron 등록
+- Openstack에 Neutron 등록
 ```bash
 #
 . admin-openrc
@@ -950,7 +950,6 @@ enable_isolated_metadata = true
 ```
 - Neutron 서비스 설정
 ```bash
-##
 vi /etc/neutron/metadata_agent.ini
 >
 [DEFAULT]
@@ -960,7 +959,6 @@ metadata_proxy_shared_secret = stack
 vi /etc/nova/nova.conf
 >
 [neutron]
-# ...
 url = http://controller:9696
 auth_url = http://controller:5000
 auth_type = password
@@ -1035,7 +1033,7 @@ firewall_driver = neutron.agent.linux.iptables_firewall.IptablesFirewallDriver
 sysctl net.bridge.bridge-nf-call-iptables
 sysctl net.bridge.bridge-nf-call-ip6tables
 
-##
+#
 vi /etc/nova/nova.conf
 >
 [neutron]
@@ -1058,10 +1056,12 @@ service neutron-linuxbridge-agent restart
 
 
 ## 6. _Dashboard (horizon)_
+### Horizon서비스 설치 및 설정
 ```bash
+# 서비스 설치
 apt install openstack-dashboard
 
-#
+# 환경설정
 vi /etc/openstack-dashboard/local_settings.py
 >
 OPENSTACK_HOST = "192.168.10.11"
@@ -1101,13 +1101,12 @@ TIME_ZONE = "Asia/Seoul"
 #    'enable_fip_topology_check': False,
 #}
 
-
-#
+# 아파치 설정
 vi /etc/apache2/conf-available/openstack-dashboard.conf
 >
 WSGIApplicationGroup %{GLOBAL}
 
-#
+# 서비스 재시작
 service apache2 reload
 ```
 
