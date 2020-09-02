@@ -1126,7 +1126,8 @@ GRANT ALL PRIVILEGES ON cinder.* TO 'cinder'@'%' \
 flush privileges;
 exit
 ```
-Openstack에 Cinder 설정
+
+- Openstack에 Cinder 설정
 ```bash
 #
 . admin-openrc
@@ -1270,7 +1271,8 @@ lock_path = /var/lib/cinder/tmp
 service tgt restart
 service cinder-volume restart
 ```
-### backup service (block storage node, 안해도 됨)
+### backup service (block storage node)
+- 설치하지 않아도 동작에 이상이 없다.
 ```bash
 # 패키지 설치
 apt install cinder-backup
