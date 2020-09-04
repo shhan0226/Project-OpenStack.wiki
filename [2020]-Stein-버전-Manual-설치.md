@@ -847,7 +847,7 @@ nova-status upgrade check
 
 ## 5. _Networking service (neutron)_
 - Nova가 자체 처리하는 네트워크인 nova-network
-- SDN으로 프로젝트별 가상 네트워크 생성할 Neutron으로 구분됨
+- SDN으로 테넌트(프로젝트)별 가상 네트워크 생성할 Neutron으로 구분됨
 
 #### SDN (Software Defined Networking)
 - 네트워크 제어 기능(Control Plane)이 물리적 네트워크와 분리되도록 프로그래밍한 네트워크 구조이다.
