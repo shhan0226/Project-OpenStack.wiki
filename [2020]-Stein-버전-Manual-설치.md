@@ -863,9 +863,11 @@ nova-status upgrade check
 - VxLan 오버레이 네트워크 사용
 
 #### ML2 (Modular Layer 2)
-- Openswitch, Linuxbridge 같은 다양한 네트워크 형태와 메커니즘을 사용함
 - SDN개념을 이용해 다양한 플러그인을 지원하기에 나온 기능
-- Openswitch, Linuxbridge의 직접 사용이 없어지고, ML2의 3rd Party Plugin으로 대체됨
+- ML2 플러그인에는 타입 드라이버(네트워크 동작 방식)와 매커니즘 드라이버(네트워크 연동 방식)로 구성되고,
+- 타입 드라이버에는 VLAN, GRE, VxLAN, Flat / 매커니즘 드라이버는 OpenvSwitch, Hyper-v 등이 있다.
+- Openvswitch, Linuxbridge의 직접 사용이 없어지고, ML2의 3rd Party Plugin으로 대체됨
+- 현재는 Openvswitch, Linuxbridge 같은 다양한 네트워크 형태와 메커니즘을 사용함
 
 ## Neutron
 
