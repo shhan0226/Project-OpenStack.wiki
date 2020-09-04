@@ -37,11 +37,11 @@ Manual 설치 참고자료 다음과 같다.
    sudo pip install --ignore-installed simplejson
    ```
 - apt 패키지 검색
-```bash
-apt-cache search <패키지>
+   ```bash
+   apt-cache search <패키지>
 
-apt-cache mariadb-server
-```
+   apt-cache mariadb-server
+   ```
 
 - 프로젝트의 MariaDB 10.5이다.
   - 10.1과 10.3 버전에서 오류가 발생했다.
