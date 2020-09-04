@@ -67,6 +67,8 @@ Train 4.0.0 / Stein 3.18.0 / Rocky 3.16.0 / Queens 3.14.0 / Pike 3.12.0  Ocata 3
    ```
 
 
+***
+
 <br>
 
 
@@ -270,6 +272,10 @@ ETCD_LISTEN_CLIENT_URLS="http://192.168.10.11:2379"
 systemctl enable etcd
 systemctl restart etcd
 ```
+
+
+***
+
 <br>
 
 ## 1. _Identity service (keystone)_
@@ -399,6 +405,9 @@ export OS_IMAGE_API_VERSION=2
 openstack token issue
 ```
 
+
+***
+
 <br>
 
 
@@ -509,6 +518,9 @@ openstack image create "centos7" \
 openstack image list
 ```
 
+
+***
+
 <br>
 
 
@@ -595,6 +607,9 @@ pip install osc-placement
 openstack --os-placement-api-version 1.2 resource class list --sort-column name
 openstack --os-placement-api-version 1.6 trait list --sort-column name
 ```
+
+
+***
 
 <br>
 
@@ -824,6 +839,9 @@ openstack image list
 
 nova-status upgrade check
 ```
+
+
+***
 
 <br>
 
@@ -1173,8 +1191,7 @@ $ ip route get 10.0.10.11
 ```
 
 
-
-
+***
 
 <br>
 
@@ -1230,6 +1247,8 @@ WSGIApplicationGroup %{GLOBAL}
 service apache2 reload
 ```
 
+
+***
 
 <br>
 
