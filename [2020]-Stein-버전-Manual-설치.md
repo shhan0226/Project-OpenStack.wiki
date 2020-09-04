@@ -1,5 +1,5 @@
 ## 개요
-오픈스택 설치전, 네트워크 구성도는 다음과 같다.
+오픈스택 설치 전, 네트워크 구성도는 다음과 같다.
 
 ![p1](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D_Stein_%EB%B2%84%EC%A0%84_Manual_%EC%84%A4%EC%B9%98/p1.gif?raw=true)
 
