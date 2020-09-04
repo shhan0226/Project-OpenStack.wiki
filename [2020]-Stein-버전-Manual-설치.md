@@ -36,6 +36,12 @@ Manual 설치 참고자료 다음과 같다.
    sudo pip install simplejson 
    sudo pip install --ignore-installed simplejson
    ```
+- apt 패키지 검색
+```bash
+apt-cache search <패키지>
+
+apt-cache mariadb-server
+```
 
 - 프로젝트의 MariaDB 10.5이다.
   - 10.1과 10.3 버전에서 오류가 발생했다.
@@ -59,6 +65,7 @@ Train 4.0.0 / Stein 3.18.0 / Rocky 3.16.0 / Queens 3.14.0 / Pike 3.12.0  Ocata 3
    ```bash
    openstack --version
    ```
+
 
 <br>
 
@@ -183,6 +190,8 @@ chronyc sources
 ```
 
 ### SQL database
+- 인스턴스, 네트워크 스토리지, 서비스 등 인프라 자원 정보인 메타데이터를 저장하고 관리하기 위함
+
 ```bash
 # 패키지 설치
 apt install mariadb-server python3-pymysql
@@ -210,6 +219,8 @@ mysql_secure_installation
 ```
 
 ### Message queue
+- 오픈스택의 모든 명령어를 스케줄링하기 위함
+
 ```bash
 # 패키지 설치
 apt install rabbitmq-server
@@ -221,6 +232,8 @@ rabbitmqctl set_permissions openstack ".*" ".*" ".*"
 ```
 
 ### Memcached
+- 자주 사용되는 정보를 메모리에 저장해 두었다 사용하기 위함
+
 ```bash
 # 패키지 설치
 apt install memcached python3-memcache
@@ -234,6 +247,8 @@ vi /etc/memcached.conf
 service memcached restart
 ```
 ### Etcd
+- 네트워크로 연결된 노드들 중 마스터를 선정해 클러스터를 관리하기 위함
+
 ```bash
 # 패키지 설치
 apt install etcd
@@ -277,6 +292,7 @@ exit
 ```
 
 ### KeyStone 서비스 설치 및 설정
+- 인증 서비스를 거쳐 자원에 접근할 수 있도록 하기 위함
 
 ```bash
 # 서비스 설치
@@ -812,8 +828,33 @@ nova-status upgrade check
 <br>
 
 ## 5. _Networking service (neutron)_
+- Nova가 자체 처리하는 네트워크인 nova-network
+- SDN으로 프로젝트별 가상 네트워크 생성할 Neutron으로 구분됨
+
+#### SDN (Software Defined Networking)
+- 네트워크 제어 기능(Control Plane)이 물리적 네트워크와 분리되도록 프로그래밍한 네트워크 구조이다.
+- 데이터 전달 기능(Data Plane)과 하드웨어 스위치에 네트워크 제어 기능을 분리한다.
+
+##### cf) Openflow
+- SDN의 근간이 되는 기술, 오픈스택 Quantum 부터 포함된 기술
+
+#### 셀프서비스 (Networking Option 2: Self-service networks)
+- 기본적인 네트워크 방식은 인스턴스에 프로바이더 네트워크 할당만 가능(프로바이더 네트워크)
+- 프로바이더 네트워크 서비스에 L3(ip부여하고 라우팅하는 기능) 서비스를 추가함.
+- 일반 사용자도 라우터 같은 네트워크를 관리가 가능함
+- VxLan 오버레이 네트워크 사용
+
+#### ML2 (Modular Layer 2)
+- Openswitch, Linuxbridge 같은 다양한 네트워크 형태와 메커니즘을 사용함
+- SDN개념을 이용해 다양한 플러그인을 지원하기에 나온 기능
+- Openswitch, Linuxbridge의 직접 사용이 없어지고, ML2의 3rd Party Plugin으로 대체됨
+
+## Neutron
+
 ### Controller Node
-- 데이터베이스에 Neutron 등록
+- 컨트롤 노드에는 네트워크 매니지먼트, ML2 플러그인, 리눅스 네트워크 유틸리티, Linuxbridge 에이전트, 라우터를 관리하는 L3 에이전트, DHCP 에이전트, 메타데이터 에이전트가 설치됨
+
+#### 데이터베이스에 Neutron 등록
 
 ```bash
 mysql -u root -p
@@ -830,7 +871,7 @@ flush privileges;
 exit
 ```
 
-- Openstack에 Neutron 등록
+#### Openstack에 Neutron 등록
 ```bash
 #
 . admin-openrc
@@ -853,7 +894,8 @@ openstack endpoint create --region RegionOne \
   network admin http://controller:9696
 ```
 
-- Networking Option 2: Self-service networks
+#### Networking Option 2: Self-service networks
+- 오픈스택 뉴트론의 기본적인 데이터베이스, 키스톤, 메시지큐 들의 접속 정보를 설정한다.
 ```bash
 # 서비스 설치 및 설정
 apt install neutron-server neutron-plugin-ml2 \
@@ -898,8 +940,12 @@ password = stack
 
 [oslo_concurrency]
 lock_path = /var/lib/neutron/tmp
+```
 
-# ml2 설정
+#### ml2 설정
+- 네트워크 타입을 vxlan으로 설정
+- 메커니즘 드라이버는 Linuxbridge, Ml2 플로글인을 사용
+```bash
 vi /etc/neutron/plugins/ml2/ml2_conf.ini
 >
 [ml2]
@@ -909,6 +955,7 @@ mechanism_drivers = linuxbridge,l2population
 extension_drivers = port_security
 
 [ml2_type_flat]
+# Flat 네트워크를 provider로 지정한다.
 flat_networks = provider
 
 [ml2_type_vxlan]
@@ -922,11 +969,13 @@ vi /etc/neutron/plugins/ml2/linuxbridge_agent.ini
 >
 [linux_bridge]
 physical_interface_mappings = provider:enp0s8
+# 프로바이터와 연결될 물리 네트워크 디바이스 이름을 입력한다.
 
 [vxlan]
 enable_vxlan = true
 local_ip = 192.168.10.11
 l2_population = true
+# local_IP은 내부망 ip를 입력한다.
 
 [securitygroup]
 enable_security_group = true
@@ -936,13 +985,14 @@ firewall_driver = neutron.agent.linux.iptables_firewall.IptablesFirewallDriver
 sysctl net.bridge.bridge-nf-call-iptables
 sysctl net.br:idge.bridge-nf-call-ip6tables
 
-# 
+# 인터페이스 드라이버를 설정한다.
 vi /etc/neutron/l3_agent.ini
 >
 [DEFAULT]
 interface_driver = linuxbridge
 
-#
+# nova_metadata_host는 컨트롤 노드의 내부용 ip를 설정
+# metadata_proxy_shared_secret에는 임의의 비밀번호를 입력, nova.conf에도 동일
 vi /etc/neutron/dhcp_agent.ini
 >
 [DEFAULT]
@@ -958,6 +1008,7 @@ vi /etc/neutron/metadata_agent.ini
 nova_metadata_host = controller
 metadata_proxy_shared_secret = stack
 
+# metadata_proxy_shared_secret 값을 동일하게 입력
 vi /etc/nova/nova.conf
 >
 [neutron]
@@ -973,7 +1024,7 @@ password = stack
 service_metadata_proxy = true
 metadata_proxy_shared_secret = stack
 
-# 데이터베이스 등록
+# Neuron 데이터베이스에 테이블 생성
 su -s /bin/sh -c "neutron-db-manage --config-file /etc/neutron/neutron.conf \
   --config-file /etc/neutron/plugins/ml2/ml2_conf.ini upgrade head" neutron
 
@@ -987,7 +1038,8 @@ service neutron-l3-agent restart
 ```
 
 ### Compute Node
-- Neutron 서비스 설치 및 설정
+- 컴퓨트 노드에는 리눅스 네트워크 유틸리티, 네트워크를 실제 수행하는 Linuxbride 에이전트가 설치됨
+#### Neutron 서비스 설치 및 설정
 ```bash
 apt install neutron-linuxbridge-agent
 
@@ -1013,17 +1065,19 @@ password = stack
 lock_path = /var/lib/neutron/tmp
 ```
 
-- Networking Option 2: Self-service networks
+#### Networking Option 2: Self-service networks
 ```bash
 vi /etc/neutron/plugins/ml2/linuxbridge_agent.ini
 >
 [linux_bridge]
 physical_interface_mappings = provider:enp0s8
+# physical_interface_mappings에는 프로바이더와 연결될 물리 네트워크 디바이스 이름을 입력
 
 [vxlan]
 enable_vxlan = true
 local_ip = 192.168.10.12
 l2_population = true
+# local_ip에는 내부용 ip를 입력
 
 [securitygroup]
 enable_security_group = true
@@ -1051,6 +1105,76 @@ password = stack
 service nova-compute restart
 service neutron-linuxbridge-agent restart
 ```
+
+#### Verify
+```bash
+# 뉴트론 서비스 확인
+neutron ext-list
+
+# 뉴트론 에이전트 확인
+neutron agent-list
+
+```
+
+### cf) 네트워크 분석 도구
+
+#### ip netns
+- 네트워크 네임스페이스 명령어는 인터페이스, 라우팅, 터널을 관리하기 위한 범용 네트워크 도구이다.
+- 이름공간(네임 스페이스)를 이용해 다른 네임스페이스와 통신이 가능하도록 한다.
+- 네임 스페이스에 가상 이더넷을 할당 할 수 있으며,  양방향 파이프으로 물리적 인터페이스를 할당할 수 있다.
+
+- Cntroller Node
+```bash
+# Openstack에서는 네트워크 디바이스가 필요하기에, 가상 네트워크를 생성함
+# 가상 네트워크 구성을 위핸 가상 라우터와 DHCP 서버가 요구됨
+$ sudo ip netns show
+qdhcp-faf46c26-7d24-486f-8054-d889400b6cec (id: 1)
+qrouter-3b17e658-8969-4b10-933f-c9f39586fc64 (id: 0)
+
+# 가상 라우터의 IP 매핑 확인
+$ sudo ip netns exec qrouter-3b17e658-8969-4b10-933f-c9f39586fc64 ifconfig
+
+# DHCP 설정 확인
+$ sudo ip netns exec qdhcp-faf46c26-7d24-486f-8054-d889400b6cec ifconfig
+```
+
+#### Linuxbridge
+- 브리지 제어 유틸 설치
+```bash
+sudo apt-get install bridge-utils
+```
+- ip 확인
+```bash
+ip addr show
+```
+- 브리지 설정 확인
+```bash
+brctl show
+brctl showmacs br0
+```
+
+#### OpenvSwitch
+- 가상 네트워크 현황 확인
+```bash
+sudo ovs-vsctl show
+```
+- 내부용 가상 브리지,  br-int
+- 컴퓨트 노드의 인스턴스간의 통신, br-tun 브리지
+- 외부 통신하는 br-enp0s8 브리지
+- br-enp0s8에는 외부와 통신할 때 실제 사용은 enp0s8
+
+#### 라우터 확인
+```bash
+$ route -n
+$ netstat -rn
+
+# 라우팅 확인
+$ ip route get 10.0.10.11
+```
+
+
+
+
 
 <br>
 
@@ -1273,6 +1397,14 @@ lock_path = /var/lib/cinder/tmp
 service tgt restart
 service cinder-volume restart
 ```
+
+### Verify
+```bash
+cinder service-list
+```
+
+
+
 ### backup service (block storage node)
 - 설치하지 않아도 동작에 이상이 없다.
 ```bash
