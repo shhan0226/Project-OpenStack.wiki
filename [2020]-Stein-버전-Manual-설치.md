@@ -1018,7 +1018,7 @@ interface_driver = linuxbridge
 dhcp_driver = neutron.agent.linux.dhcp.Dnsmasq
 enable_isolated_metadata = true
 ```
-- Neutron 서비스 설정
+#### Neutron 서비스 설정
 ```bash
 vi /etc/neutron/metadata_agent.ini
 >
