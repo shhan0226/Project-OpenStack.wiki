@@ -1057,7 +1057,7 @@ service neutron-l3-agent restart
 ```
 
 ### Compute Node
-- 컴퓨트 노드에는 리눅스 네트워크 유틸리티, 네트워크를 실제 수행하는 Linuxbride 에이전트가 설치됨
+- 컴퓨트 노드에는 리눅스 네트워크 유틸리티, 네트워크를 실제 수행하는 Linuxbridge 에이전트가 설치됨
 #### Neutron 서비스 설치 및 설정
 ```bash
 apt install neutron-linuxbridge-agent
