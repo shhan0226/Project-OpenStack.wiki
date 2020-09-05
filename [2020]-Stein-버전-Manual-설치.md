@@ -1162,6 +1162,11 @@ $ sudo ip netns exec qrouter-3b17e658-8969-4b10-933f-c9f39586fc64 ifconfig
 $ sudo ip netns exec qdhcp-faf46c26-7d24-486f-8054-d889400b6cec ifconfig
 ```
 
+#### 물리 브리지 확인
+```bash
+ip a s br-ex
+```
+
 #### Linuxbridge
 - 브리지 제어 유틸 설치
 ```bash
