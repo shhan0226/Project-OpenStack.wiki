@@ -1312,6 +1312,7 @@ openstack endpoint create --region RegionOne \
 
 openstack endpoint create --region RegionOne \
   volumev3 admin http://controller:8776/v3/%\(project_id\)s
+```
 
 - Cinder 서비스 설치 및 설정
 ```bash
