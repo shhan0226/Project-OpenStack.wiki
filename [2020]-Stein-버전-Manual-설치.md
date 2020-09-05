@@ -40,7 +40,7 @@ Manual 설치 참고자료 다음과 같다.
    ```bash
    apt-cache search <패키지>
 
-   apt-cache mariadb-server
+   apt-cache search mariadb-server
    ```
 
 - 프로젝트의 MariaDB 10.5이다.
