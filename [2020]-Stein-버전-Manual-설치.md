@@ -988,7 +988,7 @@ vi /etc/neutron/plugins/ml2/linuxbridge_agent.ini
 >
 [linux_bridge]
 physical_interface_mappings = provider:enp0s8
-# 프로바이터와 연결될 물리 네트워크 디바이스 이름을 입력한다.
+# 프로바이더와 연결될 물리 네트워크 디바이스 이름을 입력한다.
 
 [vxlan]
 enable_vxlan = true
@@ -1002,7 +1002,7 @@ firewall_driver = neutron.agent.linux.iptables_firewall.IptablesFirewallDriver
 
 # 
 sysctl net.bridge.bridge-nf-call-iptables
-sysctl net.br:idge.bridge-nf-call-ip6tables
+sysctl net.bridge.bridge-nf-call-ip6tables
 
 # 인터페이스 드라이버를 설정한다.
 vi /etc/neutron/l3_agent.ini
