@@ -43,7 +43,7 @@ Manual 설치 참고자료 다음과 같다.
    apt-cache search mariadb-server
    ```
 
-- 프로젝트의 MariaDB 10.5이다.
+- 프로젝트의 DB는 MariaDB 10.5이다.
   - 10.1과 10.3 버전에서 오류가 발생했다.
   - [MariaDB 10.5 설치 가이드](https://downloads.mariadb.org/mariadb/repositories/#mirror=yongbok)
    ```bash
