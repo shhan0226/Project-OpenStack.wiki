@@ -3,7 +3,7 @@
 
 ![p1](https://github.com/shhan0226/Project-OpenStack/blob/master/[2020]_Stein_버전_Manual_설치/img/p1.gif)
 
-### KVM(Virtual Machine Manager) 설정
+### KVM(Virtual Machine Manager)의 네트워크 설정
 
 - Edit → Connection Details
 
