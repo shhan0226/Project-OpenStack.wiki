@@ -144,6 +144,9 @@ E: Sub-process /usr/bin/dpkg returned an error code (1)
 - _**[Error-Sol] ARM기반 etcd 설치**_
 
 ```bash
+# https://packages.ubuntu.com/search?keywords=etcd
+# https://computingforgeeks.com/how-to-install-etcd-on-ubuntu-18-04-ubuntu-16-04/
+
 export ETCD_UNSUPPORTED_ARCH=arm64
 
 sudo apt -y install wget
@@ -166,7 +169,7 @@ systemctl daemon-reload
 systemctl start etcd.service
 ```
 
-- etcd 추가 설정설
+- etcd 추가 설정
 
 ```bash
 # 환경설정
