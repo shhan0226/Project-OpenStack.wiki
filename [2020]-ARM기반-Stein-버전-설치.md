@@ -1,9 +1,9 @@
 ## 개요
 오픈스택 설치 방법은 [이전](https://github.com/shhan0226/Project-OpenStack/wiki/%5B2020%5D-Stein-%EB%B2%84%EC%A0%84-Manual-%EC%84%A4%EC%B9%98) 방법과 같습니다.<br>
-본 설치에서는 ARM서버를 기반해 발생하는 이슈들을 정리함을 목적으로 합니다.
+본 문서는 ARM서버에서 발생하는 이슈들을 정리함을 목적으로 합니다.
 
 ## ARM 서버
-- ARM 서버 성능은 다음과 같다.
+- ARM 서버의 성능은 다음과 같다.
 
 |list|description|
 |----|-----------|
