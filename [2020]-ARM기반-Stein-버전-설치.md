@@ -9,7 +9,7 @@
 |----|-----------|
 |Model| V-Raptor DevKit (엑세스랩의 ARM 서버 키트) | 
 |CPU|Cortex-A53(ARM), 24 core|  
-|memory|16 GB|
+|Memory|16 GB|
 |SSD|240 GB|
 |NIC1|192.168.35.55/24|  
 
