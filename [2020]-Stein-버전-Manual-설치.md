@@ -5,7 +5,7 @@
 
 ***
 
-### KVM(Virtual Machine Manager)의 네트워크 설정
+## KVM(Virtual Machine Manager)의 네트워크 설정
 
 - Edit → Connection Details
 
