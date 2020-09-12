@@ -3,11 +3,11 @@
 본 설치에서는 ARM서버를 기반해 발생하는 이슈들을 정리함을 목적으로 합니다.
 
 ## ARM 서버
-- ARM 서버는 V-raptor를 사용한다.
+- ARM 서버 성능은 다음과 같다.
 
 |list|description|
 |----|-----------|
-|name| v-raptor | 
+|name| V-RAPTOR | 
 |CPU|Cortex-A53(ARM), 24 core|  
 |memory|16 GB|
 |SSD|240 GB|
