@@ -249,8 +249,9 @@ ServerName controller
 
 # 아파치 재시작
 service apache2 restart
+```
 
-# _**[Error] 아파치 오류**_
+### _**[Error] 아파치 오류**_
 ```bash
 $ service apache2 restart
 Job for apache2.service failed because the control process exited with error code.
