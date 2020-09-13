@@ -5,6 +5,8 @@
 
 ***
 
+<br>
+
 ## KVM(Virtual Machine Manager)의 네트워크 설정
 
 - Edit → Connection Details
@@ -26,6 +28,12 @@
 - NAT 설정 (내부망일 경우에는 Isolated Virtual Network 체크)
 
 ![n4](https://github.com/shhan0226/Project-OpenStack/blob/master/[2020]_Stein_버전_Manual_설치/img/KVM.5.png?raw=true)
+
+
+- KVM의 Network 설정 확인
+
+![n5](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D_Stein_%EB%B2%84%EC%A0%84_Manual_%EC%84%A4%EC%B9%98/img/KVM.6.PNG?raw=true)
+![n6](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D_Stein_%EB%B2%84%EC%A0%84_Manual_%EC%84%A4%EC%B9%98/img/KVM.7.PNG?raw=true)
 
 
 <br>
