@@ -1,9 +1,22 @@
 ## 개요
-오픈스택 설치 전, 네트워크 구성도는 다음과 같다.
+본 프로젝트는 OpenStack의 Stein버전을 두개의 가상머신에 설치하는 것을 목적으로 한다. <br> <br>
+
+#### 설치 방법은 [공식사이트](https://www.openstack.org/)의 Manual을 참고하였다.
+- [OpenStack Installation Guide](https://docs.openstack.org/install-guide/index.html)
+- [Identity service – keystone installation for Stein](https://docs.openstack.org/keystone/stein/install/)
+- [Image service – glance installation for Stein](https://docs.openstack.org/glance/stein/install/)
+- [Placement service – placement installation for Stein](https://docs.openstack.org/placement/stein/install/)
+- [Compute service – nova installation for Stein](https://docs.openstack.org/nova/stein/install/)
+- [Networking service – neutron installation for Stein](https://docs.openstack.org/neutron/stein/install/)
+- [Dashboard – horizon installation for Stein](https://docs.openstack.org/horizon/stein/install/)
+- [Block Storage service – cinder installation for Stein](https://docs.openstack.org/cinder/stein/install/)
+
+<br>
+
+#### 오픈스택 설치 전, 네트워크 구성도는 다음과 같다.
 
 ![p1](https://github.com/shhan0226/Project-OpenStack/blob/master/[2020]_Stein_버전_Manual_설치/img/p1.gif)
 
-***
 
 <br>
 
@@ -36,18 +49,7 @@
 ![n6](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D_Stein_%EB%B2%84%EC%A0%84_Manual_%EC%84%A4%EC%B9%98/img/KVM.7.PNG?raw=true)
 
 
-<br>
 
-## References
-Manual 설치 참고자료 다음과 같다.
-- [OpenStack Installation Guide](https://docs.openstack.org/install-guide/index.html)
-- [Identity service – keystone installation for Stein](https://docs.openstack.org/keystone/stein/install/)
-- [Image service – glance installation for Stein](https://docs.openstack.org/glance/stein/install/)
-- [Placement service – placement installation for Stein](https://docs.openstack.org/placement/stein/install/)
-- [Compute service – nova installation for Stein](https://docs.openstack.org/nova/stein/install/)
-- [Networking service – neutron installation for Stein](https://docs.openstack.org/neutron/stein/install/)
-- [Dashboard – horizon installation for Stein](https://docs.openstack.org/horizon/stein/install/)
-- [Block Storage service – cinder installation for Stein](https://docs.openstack.org/cinder/stein/install/)
 
 <br>
 
