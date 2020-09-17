@@ -423,10 +423,13 @@ export OS_IMAGE_API_VERSION=2
 
 openstack token issue
 ```
-> `**_ARM기반 Stein 버전 설치_는 여기까지 진행...**`
-
 
 ***
+
+<br>
+
+> **_ARM기반 Stein 버전 설치는 여기까지 진행..._**
+
 
 <br>
 
