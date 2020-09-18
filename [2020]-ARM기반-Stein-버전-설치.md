@@ -425,10 +425,6 @@ openstack token issue
 
 ***
 
-<br>
-
-> **_ARM기반 Stein 버전 설치는 여기까지 진행..._**
-
 
 <br>
 
@@ -851,7 +847,7 @@ vi /etc/nova/nova.conf
 discover_hosts_in_cells_interval = 300
 ```
 
-#### _[ERROR sol] compute 노드 인식 안될 경우_
+#### -_**[ERROR sol] compute 노드 인식 안될 경우**_
 ```bash
 # Controller Node
 nova-manage cell_v2 discover_hosts
@@ -870,33 +866,13 @@ nova-status upgrade check
 
 
 ***
+<br>
+
+> **_ARM기반 Stein 버전 설치는 여기까지 진행..._**
 
 <br>
 
 ## 5. Networking service (neutron)
-- Nova가 자체 처리하는 네트워크인 nova-network
-- SDN으로 테넌트(=프로젝트)별 가상 네트워크 생성할 Neutron으로 구분됨
-
-#### SDN (Software Defined Networking)
-- 네트워크 제어 기능(Control Plane)이 물리적 네트워크와 분리되도록 프로그래밍한 네트워크 구조이다.
-- 데이터 전달 기능(Data Plane)과 하드웨어 스위치에 네트워크 제어 기능을 분리한다.
-
-#### ML2 (Modular Layer 2)
-- SDN개념을 이용해 다양한 플러그인을 지원하기에 나온 기능
-- ML2 플러그인에는 타입 드라이버(네트워크 동작 방식)와 매커니즘 드라이버(네트워크 연동 방식)로 구성되고,
-- 타입 드라이버에는 VLAN, GRE, VxLAN, Flat 등이 있으며, 터널링 네트워크을 위한 방식
-- 매커니즘 드라이버는 OpenvSwitch, Hyper-v 등이 있다.
-- 터널링 네트워크는 물리적으로 떨어져 있지만 동일 네트워크 망에 연결된 것 처럼 만들기 위해 사용함
-- Openvswitch, Linuxbridge의 직접 사용이 없어지고, ML2의 3rd Party Plugin으로 대체됨
-- 현재는 Openvswitch, Linuxbridge 같은 다양한 네트워크 형태와 메커니즘을 사용함
-
-#### 셀프서비스 (Networking Option 2: Self-service networks)
-- 기본적인 네트워크 방식은 인스턴스에 프로바이더 네트워크 할당만 가능함
-- 프로바이더 네트워크 서비스에 L3(ip부여 및 라우팅하는 기능)을 추가함
-- 일반 사용자도 라우터 같은 네트워크를 관리가 가능함
-- VxLan 오버레이 네트워크 사용
-
-## Neutron
 
 ### Controller Node
 - 컨트롤 노드에는 네트워크 매니지먼트, ML2 플러그인, 리눅스 네트워크 유틸리티, Linuxbridge 에이전트, 라우터를 관리하는 L3 에이전트, DHCP 에이전트, 메타데이터 에이전트가 설치됨
