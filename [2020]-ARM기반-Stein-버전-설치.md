@@ -847,7 +847,7 @@ vi /etc/nova/nova.conf
 discover_hosts_in_cells_interval = 300
 ```
 
-#### -_**[ERROR sol] compute 노드 인식 안될 경우**_
+#### - _**[ERROR sol] compute 노드 인식 안될 경우**_
 ```bash
 # Controller Node
 nova-manage cell_v2 discover_hosts
