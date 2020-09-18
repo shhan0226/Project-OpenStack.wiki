@@ -53,7 +53,7 @@
   grub-efi-arm64-signed
   E: Sub-process /usr/bin/dpkg returned an error code (1)
   ```
-  _**[Error-sol] grub 재설정**_
+  _**[Error-Sol] grub 재설정**_
   ```bash
   sudo apt-get purge grub\*
 
