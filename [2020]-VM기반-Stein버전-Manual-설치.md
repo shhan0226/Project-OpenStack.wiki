@@ -15,7 +15,7 @@
 
 #### 오픈스택 설치 전, 네트워크 구성도는 다음과 같다.
 
-![p1](https://github.com/shhan0226/Project-OpenStack/blob/master/[2020]_Stein_버전_Manual_설치/img/p1.gif)
+![p1](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20VM%EA%B8%B0%EB%B0%98%20Stein%EB%B2%84%EC%A0%84%20Manual%20%EC%84%A4%EC%B9%98/img/p1.gif?raw=true)
 
 
 <br>
@@ -24,29 +24,29 @@
 
 - Edit → Connection Details
 
-![n1](https://github.com/shhan0226/Project-OpenStack/blob/master/[2020]_Stein_버전_Manual_설치/img/KVM.1.png?raw=true)
+![n1](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20VM%EA%B8%B0%EB%B0%98%20Stein%EB%B2%84%EC%A0%84%20Manual%20%EC%84%A4%EC%B9%98/img/KVM.1.png?raw=true)
 
 - Virtual Networks 편집
 
-![n2](https://github.com/shhan0226/Project-OpenStack/blob/master/[2020]_Stein_버전_Manual_설치/img/KVM.2.png?raw=true)
+![n2](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20VM%EA%B8%B0%EB%B0%98%20Stein%EB%B2%84%EC%A0%84%20Manual%20%EC%84%A4%EC%B9%98/img/KVM.2.png?raw=true)
 
 - Network Name 입력
 
-![n2](https://github.com/shhan0226/Project-OpenStack/blob/master/[2020]_Stein_버전_Manual_설치/img/KVM.3.png?raw=true)
+![n2](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20VM%EA%B8%B0%EB%B0%98%20Stein%EB%B2%84%EC%A0%84%20Manual%20%EC%84%A4%EC%B9%98/img/KVM.3.png?raw=true)
 
 - Create a new network 입력 (내부망일 경우에는 Enable DHCP 체크 안함)
 
-![n3](https://github.com/shhan0226/Project-OpenStack/blob/master/[2020]_Stein_버전_Manual_설치/img/KVM.4.png?raw=true)
+![n3](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20VM%EA%B8%B0%EB%B0%98%20Stein%EB%B2%84%EC%A0%84%20Manual%20%EC%84%A4%EC%B9%98/img/KVM.4.png?raw=true)
 
 - NAT 설정 (내부망일 경우에는 Isolated Virtual Network 체크)
 
-![n4](https://github.com/shhan0226/Project-OpenStack/blob/master/[2020]_Stein_버전_Manual_설치/img/KVM.5.png?raw=true)
+![n4](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20VM%EA%B8%B0%EB%B0%98%20Stein%EB%B2%84%EC%A0%84%20Manual%20%EC%84%A4%EC%B9%98/img/KVM.5.png?raw=true)
 
 
 - KVM의 Network 설정 확인
 
-![n5](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D_Stein_%EB%B2%84%EC%A0%84_Manual_%EC%84%A4%EC%B9%98/img/KVM.6.PNG?raw=true)
-![n6](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D_Stein_%EB%B2%84%EC%A0%84_Manual_%EC%84%A4%EC%B9%98/img/KVM.7.PNG?raw=true)
+![n5](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20VM%EA%B8%B0%EB%B0%98%20Stein%EB%B2%84%EC%A0%84%20Manual%20%EC%84%A4%EC%B9%98/img/KVM.6.png?raw=true)
+![n6](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20VM%EA%B8%B0%EB%B0%98%20Stein%EB%B2%84%EC%A0%84%20Manual%20%EC%84%A4%EC%B9%98/img/KVM.7.png?raw=true)
 
 
 
