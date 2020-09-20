@@ -45,8 +45,8 @@
 
 - KVM의 Network 설정 확인
 
-![n5](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20VM%EA%B8%B0%EB%B0%98%20Stein%EB%B2%84%EC%A0%84%20Manual%20%EC%84%A4%EC%B9%98/img/KVM.6.png?raw=true)
-![n6](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20VM%EA%B8%B0%EB%B0%98%20Stein%EB%B2%84%EC%A0%84%20Manual%20%EC%84%A4%EC%B9%98/img/KVM.7.png?raw=true)
+![n5](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20VM%EA%B8%B0%EB%B0%98%20Stein%EB%B2%84%EC%A0%84%20Manual%20%EC%84%A4%EC%B9%98/img/KVM.6.PNG?raw=true)
+![n6](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20VM%EA%B8%B0%EB%B0%98%20Stein%EB%B2%84%EC%A0%84%20Manual%20%EC%84%A4%EC%B9%98/img/KVM.7.PNG?raw=true)
 
 
 
