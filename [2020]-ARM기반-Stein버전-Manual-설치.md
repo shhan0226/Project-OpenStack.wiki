@@ -53,7 +53,7 @@
   grub-efi-arm64-signed
   E: Sub-process /usr/bin/dpkg returned an error code (1)
   ```
-  _**[Error-Sol] grub 재설정**_
+  _**[Solved] grub 재설정**_
   ```bash
   sudo apt-get purge grub\*
 
@@ -150,7 +150,7 @@ No apport report written because the error message indicates its a followup erro
 E: Sub-process /usr/bin/dpkg returned an error code (1)
 ```
 
-- _**[Error-Sol] ARM기반 etcd 설치**_
+- _**[Solved] ARM기반 etcd 설치**_
 
 ```bash
 # https://packages.ubuntu.com/search?keywords=etcd
@@ -342,7 +342,7 @@ Sep 12 11:44:34 ubuntu1804 systemd[1]: Failed to start The Apache HTTP Server.
 -- The result is RESULT.
 ```
 
-- _**[Error-Sol] DevKit UI 정지 후 재시작**_
+- _**[Solved] DevKit UI 정지 후 재시작**_
 ```bash
 # devkit UI 정지
 systemctl stop devkit_flask.service
@@ -847,10 +847,19 @@ vi /etc/nova/nova.conf
 discover_hosts_in_cells_interval = 300
 ```
 
-- _**[Error-Sol] compute 노드 인식 안될 경우**_
+- _**[Solved] compute 노드 인식 안될 경우**_
 ```bash
 # Controller Node
-nova-manage cell_v2 discover_hosts
+$ nova-manage cell_v2 discover_hosts
+```
+
+- _**[Solved] 인스턴스 생성 안될 경우**_
+```bash
+# 환경설정
+vi /etc/nova/nova-compute.conf
+>
+[libvirt]
+virt_type = kvm
 ```
 
 ### Verify (Controller Node)
