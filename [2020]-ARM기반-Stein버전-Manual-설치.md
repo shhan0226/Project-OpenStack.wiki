@@ -856,6 +856,7 @@ $ nova-manage cell_v2 discover_hosts
 - _**[Solved] 인스턴스 생성 안될 경우**_
 ```bash
 # 환경설정
+# https://docs.openstack.org/nova/latest/user/support-matrix.html
 vi /etc/nova/nova-compute.conf
 >
 [libvirt]
