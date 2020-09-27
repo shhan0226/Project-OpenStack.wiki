@@ -1,8 +1,5 @@
 ## 개요
-본 프로젝트는 OpenStack의 Stein버전을 두개의 가상머신에 설치하는 것을 목적으로 합니다. <br>
-해당 내용을 자동화 스크립트는 [다음](https://github.com/shhan0226/Project-OpenStack/tree/master/%5B2020%5D%20VM%EA%B8%B0%EB%B0%98%20Stein%EB%B2%84%EC%A0%84%20Manual%20%EC%84%A4%EC%B9%98)에 작성하였습니다.
-
-<br> <br>
+본 프로젝트는 OpenStack의 Stein버전을 두개의 가상머신에 설치하는 것을 목적으로 합니다. <br> <br>
 
 #### 설치 방법은 [공식사이트](https://www.openstack.org/)의 Manual을 참고하였다.
 - [OpenStack Installation Guide](https://docs.openstack.org/install-guide/index.html)
@@ -13,6 +10,8 @@
 - [Networking service – neutron installation for Stein](https://docs.openstack.org/neutron/stein/install/)
 - [Dashboard – horizon installation for Stein](https://docs.openstack.org/horizon/stein/install/)
 - [Block Storage service – cinder installation for Stein](https://docs.openstack.org/cinder/stein/install/)
+<br>
+해당 내용을 자동화 스크립트는 [다음](https://github.com/shhan0226/Project-OpenStack/tree/master/%5B2020%5D%20VM%EA%B8%B0%EB%B0%98%20Stein%EB%B2%84%EC%A0%84%20Manual%20%EC%84%A4%EC%B9%98)에 작성되어 있습니다.
 
 <br>
 
