@@ -10,8 +10,10 @@
 - [Networking service – neutron installation for Stein](https://docs.openstack.org/neutron/stein/install/)
 - [Dashboard – horizon installation for Stein](https://docs.openstack.org/horizon/stein/install/)
 - [Block Storage service – cinder installation for Stein](https://docs.openstack.org/cinder/stein/install/)
+
 <br>
-해당 내용을 자동화 스크립트는 [다음](https://github.com/shhan0226/Project-OpenStack/tree/master/%5B2020%5D%20VM%EA%B8%B0%EB%B0%98%20Stein%EB%B2%84%EC%A0%84%20Manual%20%EC%84%A4%EC%B9%98)에 작성되어 있습니다.
+
+아래 내용을 정리한 자동화 스크립트는 [다음](https://github.com/shhan0226/Project-OpenStack/tree/master/%5B2020%5D%20VM%EA%B8%B0%EB%B0%98%20Stein%EB%B2%84%EC%A0%84%20Manual%20%EC%84%A4%EC%B9%98)에 작성되어 있습니다.
 
 <br>
 
