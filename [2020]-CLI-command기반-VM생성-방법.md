@@ -6,7 +6,7 @@ Openstack의 설치 방법은 [여기](https://github.com/shhan0226/Project-Open
 ## 설명
 
 ### 섹션
-- 스트립트는 '#'를 이용하여 섹션을 나눔
+- 스크립트는 '#'를 이용하여 섹션을 나눔
 
 ### 명령어
 - 모든 명령어는 openstack-utils를 이용함
