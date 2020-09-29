@@ -12,7 +12,7 @@ Openstack의 설치 방법은 [여기](https://github.com/shhan0226/Project-Open
 - 모든 명령어는 openstack-utils를 이용함
 
 ### 순서
-- openstack 설치 이후,vm을 생성하기 위한 전 과정을 작성함
+- openstack 설치 이후, vm을 생성하기 위한 전 과정을 작성함
 - 각 섹션 및 순서는 다음과 같음 <br> <br> 
   -> _이미지 다운로드_ <br><br>
   -> _권한설정_ -> _프로젝트 생성_ -> _유저 생성_ -> _flavor(인스턴스 템플릿) 생성_  <br><br>
