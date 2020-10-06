@@ -876,9 +876,6 @@ nova-status upgrade check
 
 
 ***
-<br>
-
-> **_ARM기반 Stein 버전 설치는 여기까지 진행..._**
 
 <br>
 
