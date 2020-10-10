@@ -76,5 +76,5 @@ compute : 1.78 GB
 ###  이슈
 
 - ubuntu os를 인스턴스로 올릴 때, 에러가 나는 이슈가 있었음
-- 해당 이슈는 nova에서 flavor를 만들때 disk가 15GB 초과시 문제가 발생한 것임.
+- 해당 이슈는 nova에서 flavor를 만들때 disk가 15GB 초과시 발생함
 
