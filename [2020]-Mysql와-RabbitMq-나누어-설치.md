@@ -1,5 +1,6 @@
 ## 개요
-Openstack에서 Controller에 설치하는 기본 패키지 중, RabbitMq를 Compute Node에 나누어 설치하는 방법을 작성하였다. <br>
+Openstack에서 Controller에 설치하는 기본 패키지 중, <br>
+RabbitMq를 Compute Node에 이식하는 방법을 작성하였다. <br>
 
 <br>
 
