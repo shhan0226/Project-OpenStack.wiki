@@ -47,9 +47,11 @@ compute : 1.71 GB
 ```
 
 - Controller
+
 ![b1](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20Mysql%EC%99%80%20RabbitMq%20%EB%82%98%EB%88%84%EC%96%B4%20%EC%84%A4%EC%B9%98/img/b1.png?raw=true)
 
 - Compute
+
 ![b2](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20Mysql%EC%99%80%20RabbitMq%20%EB%82%98%EB%88%84%EC%96%B4%20%EC%84%A4%EC%B9%98/img/b2.png?raw=true)
 
 ### 2. Mysql와 RabbitMq 나눈 Openstack의 메모리 사용률
@@ -61,9 +63,11 @@ compute : 1.78 GB
 ```
 
 - Controller
+
 ![n1](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20Mysql%EC%99%80%20RabbitMq%20%EB%82%98%EB%88%84%EC%96%B4%20%EC%84%A4%EC%B9%98/img/n1.png?raw=true)
 
 - Compute
+
 ![n2](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20Mysql%EC%99%80%20RabbitMq%20%EB%82%98%EB%88%84%EC%96%B4%20%EC%84%A4%EC%B9%98/img/n2.png?raw=true)
 
 
