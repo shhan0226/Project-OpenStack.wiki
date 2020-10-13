@@ -1,6 +1,6 @@
 ## 개요
 Openstack에서 Controller에 설치하는 기본 패키지 중, <br>
-RabbitMq를 Compute Node에 이식하는 방법을 작성하였다. <br>
+RabbitMQ를 Compute Node에 이식하는 방법을 작성하였다. <br>
 
 <br>
 
@@ -8,7 +8,7 @@ RabbitMq를 Compute Node에 이식하는 방법을 작성하였다. <br>
 
 ### Controller
 ```bash
-#1. 기본 패키지 중, RabbitMq 설치 안함
+#1. 기본 패키지 중, RabbitMQ 설치 안함
 
 #2. Nova 설치 수정
 crudini --set /etc/nova/nova.conf DEFAULT transport_url rabbit://openstack:${STACK_PASSWD}@compute
@@ -18,7 +18,7 @@ crudini --set /etc/neutron/neutron.conf DEFAULT transport_url rabbit://openstack
 ```
 ### Compute
 ```bash
-#1. 기본 패키지 중, RabbitMq 설치함
+#1. 기본 패키지 중, RabbitMQ 설치함
 
 #2. Nova 설치 수정
 crudini --set /etc/nova/nova.conf DEFAULT transport_url rabbit://openstack:stack@compute
@@ -30,6 +30,9 @@ crudini --set /etc/neutron/neutron.conf DEFAULT transport_url rabbit://openstack
 ## 성능
 
 ### 실험환경
+- Virtual Box를 이용한 VM을 실험환경으로 사용함
+- Controller Node 2대, Compute Node 2대 (총 4대)를 사용함
+ 
 |Node|Controller| |Node|Compute|
 |----|----|----|----|----|
 |CPU|5 core|    |CPU|4 core|
@@ -54,7 +57,7 @@ compute : 1.71 GB
 
 ![b2](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20Mysql%EC%99%80%20RabbitMq%20%EB%82%98%EB%88%84%EC%96%B4%20%EC%84%A4%EC%B9%98/img/b2.png?raw=true)
 
-### 2. Mysql와 RabbitMq 나눈 Openstack의 메모리 사용률
+### 2. MariaDB와 RabbitMQ 나눈 Openstack의 메모리 사용률
 
 ```bash
 # 결과
