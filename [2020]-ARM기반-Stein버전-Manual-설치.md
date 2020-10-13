@@ -2,8 +2,6 @@
 오픈스택 설치 방법은 [이전](https://github.com/shhan0226/Project-OpenStack/wiki/%5B2020%5D-VM%EA%B8%B0%EB%B0%98-Stein%EB%B2%84%EC%A0%84-Manual-%EC%84%A4%EC%B9%98) 방법과 같습니다.<br>
 본 문서는 ARM서버에서 발생하는 이슈들을 정리함을 목적으로 합니다.
 
-cf) 보다 자세한 내용은 [여기](https://github.com/CCCR-Edge-ARM/Infra-ARM-Openstack)를 참조.
-
 ## ARM 서버
 - ARM 서버의 성능은 다음과 같다.
 
@@ -66,7 +64,7 @@ cf) 보다 자세한 내용은 [여기](https://github.com/CCCR-Edge-ARM/Infra-A
   sudo apt-get autoremove
   sudo update-grub
   ```
-
+- ARM CPU관련 오픈스택 설치의 보다 자세한 내용은 [여기](https://github.com/CCCR-Edge-ARM/Infra-ARM-Openstack)를 참조.
 
 ***
 
