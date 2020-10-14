@@ -12,4 +12,4 @@
 - [[2020] VM기반 Stein버전 Manual 설치](https://github.com/shhan0226/Project-OpenStack/wiki/%5B2020%5D-VM%EA%B8%B0%EB%B0%98-Stein%EB%B2%84%EC%A0%84-Manual-%EC%84%A4%EC%B9%98)
 - [[2020] ARM기반 Stein버전 Manual 설치](https://github.com/shhan0226/Project-OpenStack/wiki/%5B2020%5D-ARM%EA%B8%B0%EB%B0%98-Stein%EB%B2%84%EC%A0%84-Manual-%EC%84%A4%EC%B9%98)
 - [[2020] CLI기반 Instances 생성](https://github.com/shhan0226/Project-OpenStack/wiki/%5B2020%5D-CLI%EA%B8%B0%EB%B0%98-Instances-%EC%83%9D%EC%84%B1)
-- [[2020] Mysql와 RabbitMq 나누어 설치](https://github.com/shhan0226/Project-OpenStack/wiki/%5B2020%5D-Mysql%EC%99%80-RabbitMq-%EB%82%98%EB%88%84%EC%96%B4-%EC%84%A4%EC%B9%98)
+- [[2020] MariaDB와 RabbitMQ 나누어 설치](https://github.com/shhan0226/Project-OpenStack/wiki/%5B2020%5D--MariaDB%EC%99%80-RabbitMQ-%EB%82%98%EB%88%84%EC%96%B4-%EC%84%A4%EC%B9%98)
