@@ -1,6 +1,6 @@
 ## 개요
-Openstack의 Command를 이용하여 Instances를 생성하는 방법을 작성하였다. <br>
-Openstack의 설치 방법은 [여기](https://github.com/shhan0226/Project-OpenStack/wiki/%5B2020%5D-VM%EA%B8%B0%EB%B0%98-Stein%EB%B2%84%EC%A0%84-Manual-%EC%84%A4%EC%B9%98)를 참조
+- Openstack의 Command를 이용하여 Instances를 생성하는 방법을 작성하였다. <br>
+- Openstack의 설치 방법은 [여기](https://github.com/shhan0226/Project-OpenStack/wiki/%5B2020%5D-VM%EA%B8%B0%EB%B0%98-Stein%EB%B2%84%EC%A0%84-Manual-%EC%84%A4%EC%B9%98)를 참조
 
 <br>
 
