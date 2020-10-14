@@ -19,7 +19,8 @@
 
 #### 오픈스택 설치 전, 네트워크 구성도는 다음과 같다.
 
-![p1](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20VM%EA%B8%B0%EB%B0%98%20Stein%EB%B2%84%EC%A0%84%20Manual%20%EC%84%A4%EC%B9%98/img/p1.gif?raw=true)
+![p1](https://user-images.githubusercontent.com/57717799/96016211-73215100-0e83-11eb-9467-1ce8a604daaf.gif)
+
 
 
 <br>
@@ -28,30 +29,28 @@
 
 - Edit → Connection Details
 
-![n1](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20VM%EA%B8%B0%EB%B0%98%20Stein%EB%B2%84%EC%A0%84%20Manual%20%EC%84%A4%EC%B9%98/img/KVM.1.png?raw=true)
+![KVM 1](https://user-images.githubusercontent.com/57717799/96016250-7d434f80-0e83-11eb-9b94-a2938987a64b.png)
 
 - Virtual Networks 편집
 
-![n2](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20VM%EA%B8%B0%EB%B0%98%20Stein%EB%B2%84%EC%A0%84%20Manual%20%EC%84%A4%EC%B9%98/img/KVM.2.png?raw=true)
+![KVM 2](https://user-images.githubusercontent.com/57717799/96016291-89c7a800-0e83-11eb-8edb-7bdf399cb056.png)
 
 - Network Name 입력
 
-![n2](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20VM%EA%B8%B0%EB%B0%98%20Stein%EB%B2%84%EC%A0%84%20Manual%20%EC%84%A4%EC%B9%98/img/KVM.3.png?raw=true)
+![KVM 3](https://user-images.githubusercontent.com/57717799/96016317-90eeb600-0e83-11eb-86e7-0390c6748a92.png)
 
 - Create a new network 입력 (내부망일 경우에는 Enable DHCP 체크 안함)
 
-![n3](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20VM%EA%B8%B0%EB%B0%98%20Stein%EB%B2%84%EC%A0%84%20Manual%20%EC%84%A4%EC%B9%98/img/KVM.4.png?raw=true)
+![KVM 4](https://user-images.githubusercontent.com/57717799/96016347-9946f100-0e83-11eb-9bfa-2b168ef0be1a.png)
 
 - NAT 설정 (내부망일 경우에는 Isolated Virtual Network 체크)
 
-![n4](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20VM%EA%B8%B0%EB%B0%98%20Stein%EB%B2%84%EC%A0%84%20Manual%20%EC%84%A4%EC%B9%98/img/KVM.5.png?raw=true)
-
+![KVM 5](https://user-images.githubusercontent.com/57717799/96016386-a2d05900-0e83-11eb-959b-7c4b261d5aeb.png)
 
 - KVM의 Network 설정 확인
 
-![n5](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20VM%EA%B8%B0%EB%B0%98%20Stein%EB%B2%84%EC%A0%84%20Manual%20%EC%84%A4%EC%B9%98/img/KVM.6.PNG?raw=true)
-![n6](https://github.com/shhan0226/Project-OpenStack/blob/master/%5B2020%5D%20VM%EA%B8%B0%EB%B0%98%20Stein%EB%B2%84%EC%A0%84%20Manual%20%EC%84%A4%EC%B9%98/img/KVM.7.PNG?raw=true)
-
+![KVM 6](https://user-images.githubusercontent.com/57717799/96016412-ab289400-0e83-11eb-856d-759bb8500927.PNG)
+![KVM 7](https://user-images.githubusercontent.com/57717799/96016447-b67bbf80-0e83-11eb-82be-a959fb2d3ad1.PNG)
 
 
 
