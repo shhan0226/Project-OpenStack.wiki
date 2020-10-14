@@ -37,10 +37,10 @@ Openstack의 설치 방법은 [여기](https://github.com/shhan0226/Project-Open
 
 ## 이슈
 
-**[Error .1]** 
+**[Error]** 
 - 인스턴스 생성에 필요한 외부 네트워크를 설정하면, Controller Node의 인터넷이 연결되지 않는 일이 발생함. <br>
 
-**[Solved .1]**
+**[Solved]**
 ```bash
 # systemd-resolved 설치 확인
 systemctl status systemd-resolved
