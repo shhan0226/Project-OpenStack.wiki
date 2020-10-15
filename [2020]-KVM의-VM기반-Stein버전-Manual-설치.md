@@ -17,43 +17,6 @@
 
 <br>
 
-#### 오픈스택 설치 전, 네트워크 구성도는 다음과 같다.
-
-![p1](https://user-images.githubusercontent.com/57717799/96016211-73215100-0e83-11eb-9467-1ce8a604daaf.gif)
-
-
-
-<br>
-
-## KVM(Virtual Machine Manager)의 네트워크 설정
-
-- Edit → Connection Details
-
-![KVM 1](https://user-images.githubusercontent.com/57717799/96016250-7d434f80-0e83-11eb-9b94-a2938987a64b.png)
-
-- Virtual Networks 편집
-
-![KVM 2](https://user-images.githubusercontent.com/57717799/96016291-89c7a800-0e83-11eb-8edb-7bdf399cb056.png)
-
-- Network Name 입력
-
-![KVM 3](https://user-images.githubusercontent.com/57717799/96016317-90eeb600-0e83-11eb-86e7-0390c6748a92.png)
-
-- Create a new network 입력 (내부망일 경우에는 Enable DHCP 체크 안함)
-
-![KVM 4](https://user-images.githubusercontent.com/57717799/96016347-9946f100-0e83-11eb-9bfa-2b168ef0be1a.png)
-
-- NAT 설정 (내부망일 경우에는 Isolated Virtual Network 체크)
-
-![KVM 5](https://user-images.githubusercontent.com/57717799/96016386-a2d05900-0e83-11eb-959b-7c4b261d5aeb.png)
-
-- KVM의 Network 설정 확인
-
-![KVM 6](https://user-images.githubusercontent.com/57717799/96016412-ab289400-0e83-11eb-856d-759bb8500927.PNG)
-![KVM 7](https://user-images.githubusercontent.com/57717799/96016447-b67bbf80-0e83-11eb-82be-a959fb2d3ad1.PNG)
-
-
-
 <br>
 
 ## 설치 전 참고 사항
@@ -103,8 +66,54 @@ Train 4.0.0 / Stein 3.18.0 / Rocky 3.16.0 / Queens 3.14.0 / Pike 3.12.0  Ocata 3
    openstack --version
    ```
 
+<br>
 
 ***
+
+
+<br>
+<br>
+
+## 프로젝트 네트워크 구성도
+
+- 오픈스택 설치를 위한 네트워크 구성도는 다음과 같다.
+
+![p1](https://user-images.githubusercontent.com/57717799/96016211-73215100-0e83-11eb-9467-1ce8a604daaf.gif)
+
+
+
+<br>
+
+## KVM(Virtual Machine Manager)의 네트워크 설정
+
+- Edit → Connection Details
+
+![KVM 1](https://user-images.githubusercontent.com/57717799/96016250-7d434f80-0e83-11eb-9b94-a2938987a64b.png)
+
+- Virtual Networks 편집
+
+![KVM 2](https://user-images.githubusercontent.com/57717799/96016291-89c7a800-0e83-11eb-8edb-7bdf399cb056.png)
+
+- Network Name 입력
+
+![KVM 3](https://user-images.githubusercontent.com/57717799/96016317-90eeb600-0e83-11eb-86e7-0390c6748a92.png)
+
+- Create a new network 입력 (내부망일 경우에는 Enable DHCP 체크 안함)
+
+![KVM 4](https://user-images.githubusercontent.com/57717799/96016347-9946f100-0e83-11eb-9bfa-2b168ef0be1a.png)
+
+- NAT 설정 (내부망일 경우에는 Isolated Virtual Network 체크)
+
+![KVM 5](https://user-images.githubusercontent.com/57717799/96016386-a2d05900-0e83-11eb-959b-7c4b261d5aeb.png)
+
+- KVM의 Network 설정 확인
+
+![KVM 6](https://user-images.githubusercontent.com/57717799/96016412-ab289400-0e83-11eb-856d-759bb8500927.PNG)
+![KVM 7](https://user-images.githubusercontent.com/57717799/96016447-b67bbf80-0e83-11eb-82be-a959fb2d3ad1.PNG)
+
+
+
+
 
 <br>
 
