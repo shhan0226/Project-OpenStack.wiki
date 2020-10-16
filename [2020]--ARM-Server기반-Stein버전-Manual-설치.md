@@ -66,6 +66,35 @@
   ```
 - ARM CPU관련 오픈스택 설치의 보다 자세한 내용은 [여기](https://github.com/CCCR-Edge-ARM/Infra-ARM-Openstack)를 참조.
 
+- Devkit 기본 설치
+
+```bash
+wget 112.217.198.156:9000/files/1066
+apt install openssh-server
+tar -xvzf 1066
+
+./install.sh
+
+ wget 112.217.198.156:9000/files/827
+unzip 827
+
+apt install unzip
+unzip 827
+cd SQ_Devkit_Main_Daemon/
+cd Debug/
+
+make -j$(nproc)
+
+sudo killall SQ_Devkit_Main_Daemon
+sudo cp SQ_Devkit_Main_Daemon /opt/devkit/
+sudo /opt/devkit/SQ_Devkit_Main_Daemon &
+  
+ls -al /opt/devkit/
+ls -al /boot/modify.dtb
+
+grep -B1 modify.dtb /etc/default/grub
+```
+
 ***
 
 <br>
