@@ -68,32 +68,32 @@
 
 - Devkit 기본 설치
 
-```bash
-wget 112.217.198.156:9000/files/1066
-apt install openssh-server
-tar -xvzf 1066
+  ```bash
+  wget 112.217.198.156:9000/files/1066
+  apt install openssh-server
+  tar -xvzf 1066
 
-./install.sh
+  ./install.sh
 
- wget 112.217.198.156:9000/files/827
-unzip 827
+  wget 112.217.198.156:9000/files/827
+  unzip 827
 
-apt install unzip
-unzip 827
-cd SQ_Devkit_Main_Daemon/
-cd Debug/
+  apt install unzip
+  unzip 827
+  cd SQ_Devkit_Main_Daemon/
+  cd Debug/
 
-make -j$(nproc)
+  make -j$(nproc)
 
-sudo killall SQ_Devkit_Main_Daemon
-sudo cp SQ_Devkit_Main_Daemon /opt/devkit/
-sudo /opt/devkit/SQ_Devkit_Main_Daemon &
+  sudo killall SQ_Devkit_Main_Daemon
+  sudo cp SQ_Devkit_Main_Daemon /opt/devkit/
+  sudo /opt/devkit/SQ_Devkit_Main_Daemon &
   
-ls -al /opt/devkit/
-ls -al /boot/modify.dtb
+  ls -al /opt/devkit/
+  ls -al /boot/modify.dtb
 
-grep -B1 modify.dtb /etc/default/grub
-```
+  grep -B1 modify.dtb /etc/default/grub
+  ```
 
 ***
 
