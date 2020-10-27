@@ -66,4 +66,29 @@ sudo systemctl restart systemd-resolved
 nslookup google.com
 ```
 
+## 실제 스크립트 동작 화면
 
+- admin 계정을 통한 네트워크 및 이미지 설정
+
+```bash
+./CLI-NETSET.sh
+```
+![image](https://user-images.githubusercontent.com/57717799/97331237-7d4c4200-18bc-11eb-92c3-2a82b4d17c51.png)
+
+
+- myuser 계정을 통한 인스턴스 생성
+
+```bash
+./CLI-INSTANCE.sh
+```
+![image](https://user-images.githubusercontent.com/57717799/97331318-994fe380-18bc-11eb-9d45-020d1c8a8f6f.png)
+
+- 인스턴스 접속 화면
+```bash
+ssh -i arm-key.pem ubuntu@192.168.0.11
+# 주소는 유동IP 설정한 것으로 작성됨
+```
+![image](https://user-images.githubusercontent.com/57717799/97331463-c1d7dd80-18bc-11eb-8831-7ab20ecb2d8a.png)
+
+- 오픈스택 대쉬보드 인스턴스 동작 화면
+![image](https://user-images.githubusercontent.com/57717799/97331645-f481d600-18bc-11eb-99bd-e2279b78f450.png)
