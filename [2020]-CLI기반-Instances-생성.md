@@ -37,10 +37,10 @@
 
 ## 이슈
 
-**[1. Error]** 
+**[Error]** 
 - 인스턴스 생성에 필요한 외부 네트워크를 설정하면, Controller Node의 인터넷이 연결되지 않는 일이 발생함. <br>
 
-**[1. Solved]**
+**[Solved]**
 ```bash
 # systemd-resolved 설치 확인
 systemctl status systemd-resolved
