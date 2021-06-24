@@ -746,6 +746,9 @@ openstack endpoint create --region RegionOne \
 apt install nova-api nova-conductor nova-consoleauth \
   nova-novncproxy nova-scheduler
 
+#u20.04 Victoria
+apt install nova-api nova-conductor nova-novncproxy nova-scheduler
+
 #
 vi /etc/nova/nova.conf
 >
