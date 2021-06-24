@@ -31,6 +31,13 @@
    update-alternatives --install /usr/bin/python python /usr/bin/python3.6 1
    update-alternatives --config python
    sudo -H pip3 install --upgrade pip
+   
+   #u20.04
+   apt install python3-pip -y
+   update-alternatives --install /usr/bin/python python /usr/bin/python3.8 1
+   update-alternatives --config python
+   sudo -H pip3 install --upgrade pip
+
    ```
   - 설치 도중 simplejson 오류가 발생하므로, 사전에 simplejson 설치한다.
    ```bash
@@ -50,11 +57,27 @@
    ```bash
    sudo apt-key adv --fetch-keys 'https://mariadb.org/mariadb_release_signing_key.asc'
    sudo add-apt-repository 'deb [arch=amd64,arm64,ppc64el] https://ftp.harukasan.org/mariadb/repo/10.5/ubuntu bionic main'
+    
+   #u20.04
+   sudo apt-get install software-properties-common
+   sudo apt-key adv --fetch-keys 'https://mariadb.org/mariadb_release_signing_key.asc'
+   sudo add-apt-repository 'deb [arch=amd64,arm64,ppc64el] https://mirror.yongbok.net/mariadb/repo/10.5/ubuntu focal main'
+   sudo apt update
    ```
 - 오픈스택 stein 버전 저장소 설정 / 업데이트 / 설치
   - [오픈스택 저장소](https://wiki.ubuntu.com/OpenStack/CloudArchive), [OpenStack packages for Ubuntu](https://docs.openstack.org/install-guide/environment-packages-ubuntu.html)
    ```bash
    sudo add-apt-repository cloud-archive:stein
+   apt update && apt dist-upgrade
+   apt install python3-openstackclient
+   
+   #u20.04 wallaby
+   add-apt-repository cloud-archive:wallaby
+   apt update && apt dist-upgrade
+   apt install python3-openstackclient
+
+   #u20.04 victoria 
+   add-apt-repository cloud-archive:victoria 
    apt update && apt dist-upgrade
    apt install python3-openstackclient
    ```
